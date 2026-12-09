@@ -1,2 +1,2 @@
 # LLMwebsite
-Sito in cui si spiega gli LLM
+Sito in cui si spiegano gli LLM
