@@ -1,138 +1,607 @@
-:root{color-scheme:light;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
-[hidden]{display:none!important}
-img{max-width:100%}
-
-/* Layout: colonna unica larga 1040px; sezioni numerate nell'ordine in cui il testo viaggia dentro il modello; demo in pannelli con bordo, il resto è testo aperto. */
-:root{
-  --bg:#EEF2F1; --surface:#FFFFFF; --fg:#10201F; --muted:#51625F; --line:#D2DBD8;
-  --accent:#0B6B63; --accent-ink:#FFFFFF; --accent-soft:#D5EAE6; --warn:#A8481A;
-  --t1:#CDE7E3; --t2:#F5DEC6; --t3:#DBD6F1; --t4:#F2D2D7; --t5:#DCE6BE;
-  --font-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
-  --font-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+/* ---------- COLORI (variabili) ---------- */
+/* tema chiaro: e' quello normale */
+:root {
+    --sfondo: #EEF2F1;
+    --pannello: #FFFFFF;
+    --testo: #10201F;
+    --grigio: #51625F;
+    --linea: #D2DBD8;
+    --principale: #0B6B63;
+    --principale-rgb: 11, 107, 99; /* stesso colore di --principale, in numeri (serve al JS per la trasparenza) */
+    --testo-principale: #FFFFFF;
+    --principale-chiaro: #D5EAE6;
+    --arancio: #A8481A;
+    --colore1: #CDE7E3;
+    --colore2: #F5DEC6;
+    --colore3: #DBD6F1;
+    --colore4: #F2D2D7;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0D1615; --surface:#15201E; --fg:#E5EEEC; --muted:#9BAEAA; --line:#2A3A37;
-    --accent:#4FC3B5; --accent-ink:#06201D; --accent-soft:#17352F; --warn:#E59362;
-    --t1:#1D4A44; --t2:#5A3F22; --t3:#3B3566; --t4:#5C2B35; --t5:#3F4A1E;
-    color-scheme:dark;
-  }
+
+/* tema scuro: si attiva se il sistema operativo e' impostato sul tema scuro.
+   Cambiano solo i valori delle variabili, il resto del CSS resta uguale. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --sfondo: #0D1615;
+        --pannello: #15201E;
+        --testo: #E5EEEC;
+        --grigio: #9BAEAA;
+        --linea: #2A3A37;
+        --principale: #4FC3B5;
+        --principale-rgb: 79, 195, 181;
+        --testo-principale: #06201D;
+        --principale-chiaro: #17352F;
+        --arancio: #E59362;
+        --colore1: #1D4A44;
+        --colore2: #5A3F22;
+        --colore3: #3B3566;
+        --colore4: #5C2B35;
+    }
 }
-:root[data-theme="dark"]{
-  --bg:#0D1615; --surface:#15201E; --fg:#E5EEEC; --muted:#9BAEAA; --line:#2A3A37;
-  --accent:#4FC3B5; --accent-ink:#06201D; --accent-soft:#17352F; --warn:#E59362;
-  --t1:#1D4A44; --t2:#5A3F22; --t3:#3B3566; --t4:#5C2B35; --t5:#3F4A1E;
-  color-scheme:dark;
+
+/* ---------- BASE ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* larghezza e altezza comprendono padding e bordo */
 }
-*{box-sizing:border-box}
-body{
-  margin:0; background:var(--bg); color:var(--fg);
-  font:400 16px/1.65 var(--font-body);
-  padding-block:0 4rem;
-  padding-left:max(16px, env(safe-area-inset-left, 0px));
-  padding-right:max(16px, env(safe-area-inset-right, 0px));
+
+body {
+    padding-bottom: 60px;
+    font-family: 'IBM Plex Sans', Arial;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--testo);
+    background-color: var(--sfondo);
 }
-.wrap{max-width:1040px; margin:0 auto}
-a{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-button{font:inherit; color:inherit; cursor:pointer}
-h1,h2,h3{font-family:var(--font-display); text-wrap:balance; margin:0}
-p{margin:0 0 1rem; max-width:68ch}
-.mono{font-family:var(--font-mono)}
 
-.topbar{display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding-block:1.25rem; font:500 .8rem var(--font-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
-.hero{padding-block:2.5rem 3rem}
-h1{font-weight:800; font-size:clamp(2.5rem,7vw,4.8rem); line-height:1; letter-spacing:-.025em; max-width:14ch}
-.lead{font-size:1.2rem; line-height:1.55; max-width:60ch; margin-top:1.25rem; color:var(--fg)}
-.lead strong{font-weight:600; background:var(--accent-soft); padding:0 .25em; border-radius:3px}
+/* colonna centrata larga 1000px */
+.contenitore {
+    width: 1000px;
+    margin: 0 auto;
+}
 
-.panel{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1.25rem; min-width:0}
-.panel h3{font-size:1.05rem; margin-bottom:.25rem}
-.hint{font-size:.88rem; color:var(--muted); margin:.25rem 0 0; max-width:none}
-.btns{display:flex; flex-wrap:wrap; gap:.5rem; margin-block:1rem}
-.btn{background:var(--accent); color:var(--accent-ink); border:0; border-radius:6px; padding:.55rem 1rem; font-weight:600}
-.btn.ghost{background:transparent; color:var(--fg); border:1px solid var(--line)}
-.btn:hover{filter:brightness(1.08)}
+h1, h2, h3 {
+    font-family: 'Bricolage Grotesque', Arial;
+}
 
-.tok{display:inline-block; font:500 .95rem/1.3 var(--font-mono); padding:.2rem .45rem; border-radius:4px; margin:2px 1px; white-space:pre; background:var(--t1); color:var(--fg); border:0}
-.tok:nth-child(5n+2){background:var(--t2)} .tok:nth-child(5n+3){background:var(--t3)}
-.tok:nth-child(5n+4){background:var(--t4)} .tok:nth-child(5n+5){background:var(--t5)}
-.sentence{min-height:3rem; padding:.5rem 0}
-.sp{opacity:.45}
+p {
+    max-width: 700px; /* righe di testo non troppo lunghe */
+    margin-bottom: 16px;
+}
 
-.bars{display:grid; gap:.4rem; margin-top:.75rem}
-.brow{display:grid; grid-template-columns:7rem 1fr 3.6rem; gap:.75rem; align-items:center; background:none; border:0; padding:.15rem 0; text-align:left; width:100%}
-.brow .name{font:500 .92rem var(--font-mono); overflow:hidden; text-overflow:ellipsis}
-.track{height:.9rem; background:var(--bg); border-radius:3px; overflow:hidden}
-.fill{height:100%; background:var(--accent); width:0; transition:width .25s}
-.pct{font:500 .88rem var(--font-mono); text-align:right; font-variant-numeric:tabular-nums}
-button.brow:hover .name{color:var(--accent)}
+a {
+    color: var(--principale);
+}
 
-/* sezioni */
-.sec{padding-block:3.5rem; border-top:1px solid var(--line)}
-.eyebrow{font:500 .8rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:.6rem}
-h2{font-weight:700; font-size:clamp(1.8rem,4.5vw,2.8rem); line-height:1.08; letter-spacing:-.015em; margin-bottom:1.25rem; max-width:20ch}
-h3.sub{font-size:1.2rem; margin:2rem 0 .5rem}
-.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:1.5rem; align-items:start}
-.cols > *{min-width:0}
+/* tutti i testi con il carattere "a macchina" */
+.barra, .etichetta, .monospazio, .token, .nome, .percentuale,
+.passo b, .statistiche, .insieme, th, .glossario dt,
+.attenzione button, svg text, .indice span {
+    font-family: 'IBM Plex Mono', monospace;
+}
 
-.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:.5rem 1.5rem; padding:0; list-style:none; margin:2.5rem 0 0}
-.toc a{display:flex; gap:.7rem; align-items:baseline; padding:.45rem 0; border-top:1px solid var(--line); text-decoration:none; color:var(--fg)}
-.toc a span{font:500 .8rem var(--font-mono); color:var(--accent)}
-.toc a:hover{color:var(--accent)}
+/* ---------- INTESTAZIONE ---------- */
+.barra {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+    font-size: 13px;
+    color: var(--grigio);
+}
 
-.nest{padding:.9rem; border:1.5px solid var(--line); border-radius:12px; font:500 .85rem var(--font-mono); color:var(--muted)}
-.nest .nest{margin-top:.6rem; background:var(--surface)}
-.nest .nest .nest{background:var(--accent-soft)}
-.nest .nest .nest .nest{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.intro {
+    padding: 24px 0 48px 0;
+}
 
-.flow{display:flex; flex-wrap:wrap; gap:.5rem; align-items:stretch; margin:1.25rem 0}
-.flow .step{flex:1 1 140px; border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:.7rem .85rem; font-size:.92rem; min-width:0}
-.flow .step b{display:block; font:600 .78rem var(--font-mono); text-transform:uppercase; letter-spacing:.05em; color:var(--accent); margin-bottom:.2rem}
-.flow .arrow{align-self:center; color:var(--muted); font:500 1.1rem var(--font-mono)}
-.flow .step.big{flex:2 1 260px; border-color:var(--accent)}
-.inner{display:flex; gap:.4rem; margin-top:.5rem; flex-wrap:wrap}
-.inner span{flex:1 1 100px; background:var(--accent-soft); border-radius:5px; padding:.35rem .5rem; font-size:.85rem; text-align:center}
+h1 {
+    font-size: 64px;
+    line-height: 1.1;
+}
 
-.stages{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:1rem; padding:0; list-style:none; margin:1.25rem 0; counter-reset:st}
-.stages li{counter-increment:st; border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:1rem; min-width:0}
-.stages li::before{content:"Fase " counter(st); display:block; font:500 .78rem var(--font-mono); text-transform:uppercase; letter-spacing:.06em; color:var(--accent); margin-bottom:.35rem}
-.stages h3{font-size:1.05rem; margin-bottom:.35rem}
-.stages p{font-size:.93rem; margin:0}
+.introduzione {
+    margin-top: 20px;
+    font-size: 20px;
+}
 
-table{border-collapse:collapse; width:100%; font-size:.93rem}
-th,td{text-align:left; padding:.6rem .75rem; border-bottom:1px solid var(--line); vertical-align:top}
-th{font:600 .78rem var(--font-mono); text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
-.scroll{overflow-x:auto}
+.introduzione strong {
+    padding: 0 4px;
+    background-color: var(--principale-chiaro);
+    border-radius: 3px;
+}
 
-input[type=range]{width:100%; accent-color:var(--accent)}
-textarea,input[type=search]{width:100%; font:inherit; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:.6rem .75rem}
-textarea{min-height:5rem; resize:vertical}
-label{display:block; font:500 .82rem var(--font-mono); color:var(--muted); margin-bottom:.35rem}
-.stat{display:flex; gap:1.5rem; flex-wrap:wrap; font:500 .88rem var(--font-mono); color:var(--muted); margin-top:.6rem}
-.stat b{color:var(--fg); font-variant-numeric:tabular-nums}
+/* ---------- INDICE ---------- */
+.indice {
+    display: grid;
+    grid-template-columns: repeat(3, 320px);
+    gap: 10px 20px;
+    margin-top: 40px;
+    list-style: none;
+}
 
-.attn{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.8rem}
-.attn button{border:1px solid var(--line); background:var(--surface); color:var(--fg); border-radius:6px; padding:.35rem .55rem .25rem; font:500 .95rem var(--font-mono); text-align:center; min-width:3.2rem}
-.attn button small{display:block; font-size:.72rem; opacity:.85; font-variant-numeric:tabular-nums}
-.attn button.q{outline:2px solid var(--accent); outline-offset:1px}
-.attn button.masked{opacity:.35}
+.indice a {
+    display: flex;
+    gap: 12px;
+    padding: 7px 0;
+    text-decoration: none;
+    color: var(--testo);
+    border-top: 1px solid var(--linea);
+}
 
-svg{max-width:100%; height:auto; display:block}
-svg text{fill:var(--fg); font:500 12px var(--font-mono)}
-svg .pt{cursor:pointer; stroke:var(--muted); stroke-width:1}
-svg .pt:hover{stroke:var(--accent); stroke-width:2}
+.indice span {
+    font-size: 13px;
+    color: var(--principale);
+}
 
-.callout{border-left:3px solid var(--warn); padding:.2rem 0 .2rem 1rem; margin:1.25rem 0; max-width:68ch}
-.callout p{margin:0}
-ul.plain{padding-left:1.1rem; max-width:68ch; margin:0 0 1rem}
-ul.plain li{margin-bottom:.4rem}
+.indice a:hover {
+    color: var(--principale);
+}
 
-dl.gloss{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:0 2rem; margin:1rem 0 0}
-dl.gloss div{padding:.7rem 0; border-top:1px solid var(--line); min-width:0}
-dl.gloss dt{font:600 .95rem var(--font-mono); color:var(--accent)}
-dl.gloss dd{margin:.15rem 0 0; font-size:.93rem}
-footer{padding-top:2.5rem; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem}
-@media (max-width:520px){.brow{grid-template-columns:5.2rem 1fr 3.2rem; gap:.5rem}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- SEZIONI ---------- */
+.sezione {
+    padding: 56px 0;
+    border-top: 1px solid var(--linea);
+}
+
+.etichetta {
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--principale);
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 40px;
+    line-height: 1.15;
+}
+
+.sottotitolo {
+    margin: 32px 0 8px 0;
+    font-size: 19px;
+}
+
+.sottotitolo.primo {
+    margin-top: 0;
+}
+
+/* due colonne: 485px + 485px + 30px di spazio = 1000px */
+.colonne {
+    display: grid;
+    grid-template-columns: repeat(2, 485px);
+    gap: 30px;
+}
+
+/* la mappa degli embedding e' larga 640px: qui le colonne vanno una sotto l'altra */
+#embedding .colonne {
+    grid-template-columns: repeat(1, 100%);
+}
+
+.elenco {
+    margin-left: 20px;
+    margin-bottom: 16px;
+    max-width: 700px;
+}
+
+.elenco li {
+    margin-bottom: 6px;
+}
+
+/* ---------- RIQUADRI ---------- */
+.riquadro {
+    padding: 20px;
+    background-color: var(--pannello);
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+}
+
+.intro .riquadro {
+    margin-top: 32px;
+}
+
+#token .riquadro + p {
+    margin-top: 16px;
+}
+
+.riquadro h3 {
+    margin-bottom: 4px;
+    font-size: 17px;
+}
+
+.nota {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--grigio);
+}
+
+/* ---------- PULSANTI ---------- */
+.pulsanti {
+    display: flex;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.pulsante {
+    padding: 9px 16px;
+    font-family: 'IBM Plex Sans', Arial;
+    font-size: 16px;
+    color: var(--testo-principale);
+    background-color: var(--principale);
+    border: 2px solid var(--principale);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.chiaro {
+    color: var(--testo);
+    background-color: transparent;
+    border-color: var(--linea);
+}
+
+.pulsante:hover {
+    border-color: var(--testo);
+}
+
+/* ---------- TOKEN E BARRE ---------- */
+.frase {
+    min-height: 50px;
+    padding: 8px 0;
+}
+
+.token {
+    display: inline-block;
+    margin: 2px;
+    padding: 3px 7px;
+    font-size: 15px;
+    background-color: var(--colore1);
+    border-radius: 4px;
+}
+
+.spazio {
+    opacity: 0.45;
+}
+
+.barre {
+    display: grid;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+/* una riga: nome, barra, percentuale */
+.riga-barra {
+    display: grid;
+    grid-template-columns: 110px 600px 56px;
+    gap: 12px;
+    align-items: center;
+    padding: 2px 0;
+    text-align: left;
+    background: none;
+    border: 0;
+}
+
+.riga-barra:hover .nome {
+    color: var(--principale);
+}
+
+.nome {
+    font-size: 15px;
+}
+
+.traccia {
+    height: 14px;
+    background-color: var(--sfondo);
+    border-radius: 3px;
+}
+
+.riempimento {
+    display: block;
+    height: 100%;
+    background-color: var(--principale);
+    border-radius: 3px;
+}
+
+.percentuale {
+    font-size: 14px;
+    text-align: right;
+}
+
+/* ---------- DEMO: TOKENIZZATORE E TEMPERATURA ---------- */
+label {
+    display: block;
+    font-size: 13px;
+    color: var(--grigio);
+    margin-bottom: 6px;
+}
+
+#generazione label {
+    margin-top: 12px;
+}
+
+textarea, input {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    font-family: 'IBM Plex Sans', Arial;
+    font-size: 16px;
+    color: var(--testo);
+    background-color: var(--sfondo);
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+}
+
+textarea {
+    height: 90px;
+}
+
+#testoSpezzato {
+    margin-top: 15px;
+}
+
+#testoSpezzato .nota {
+    margin-top: 10px;
+}
+
+.statistiche {
+    display: flex;
+    gap: 24px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--grigio);
+}
+
+.statistiche b {
+    color: var(--testo);
+}
+
+/* ---------- INSIEMI ANNIDIATI ---------- */
+.insieme {
+    padding: 14px;
+    font-size: 14px;
+    color: var(--grigio);
+    border: 2px solid var(--linea);
+    border-radius: 12px;
+}
+
+.insieme .insieme {
+    margin-top: 10px;
+    background-color: var(--pannello);
+}
+
+.insieme .insieme .insieme {
+    background-color: var(--principale-chiaro);
+}
+
+.insieme .insieme .insieme .insieme {
+    color: var(--testo-principale);
+    background-color: var(--principale);
+    border-color: var(--principale);
+}
+
+/* ---------- FLUSSO DEL TRANSFORMER ---------- */
+.flusso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.passo {
+    width: 130px;
+    padding: 12px;
+    font-size: 15px;
+    background-color: var(--pannello);
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+}
+
+.passo b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    color: var(--principale);
+}
+
+.grande {
+    width: 230px;
+    border-color: var(--principale);
+}
+
+.freccia {
+    color: var(--grigio);
+}
+
+.interno {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.interno span {
+    width: 50%;
+    padding: 6px 8px;
+    font-size: 14px;
+    text-align: center;
+    background-color: var(--principale-chiaro);
+    border-radius: 5px;
+}
+
+/* ---------- ATTENZIONE ---------- */
+.attenzione {
+    display: grid;
+    grid-template-columns: repeat(5, 80px);
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.attenzione button {
+    padding: 6px 8px 4px 8px;
+    font-size: 14px;
+    color: var(--testo);
+    text-align: center;
+    background-color: var(--pannello);
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.attenzione small {
+    display: block;
+    font-size: 11px;
+}
+
+.attenzione .scelto {
+    border: 2px solid var(--principale);
+}
+
+.attenzione .nascosto {
+    opacity: 0.35;
+}
+
+/* ---------- MAPPA DEGLI EMBEDDING ---------- */
+#mappaEmbedding {
+    display: block;
+    width: 640px;
+    height: 360px;
+}
+
+svg text {
+    font-size: 12px;
+    fill: var(--testo);
+}
+
+.punto {
+    stroke: var(--grigio);
+    stroke-width: 1;
+    cursor: pointer;
+}
+
+.punto:hover {
+    stroke: var(--principale);
+    stroke-width: 2;
+}
+
+/* ---------- ADDESTRAMENTO ---------- */
+/* 4 colonne: 4 x 235px + 3 x 20px di spazio = 1000px */
+.fasi {
+    display: grid;
+    grid-template-columns: repeat(4, 235px);
+    gap: 20px;
+    margin: 20px 0;
+    list-style: none;
+}
+
+.fasi li {
+    padding: 16px;
+    background-color: var(--pannello);
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+}
+
+.fasi h3 {
+    margin-bottom: 6px;
+    font-size: 17px;
+}
+
+.fasi p {
+    margin-bottom: 0;
+    font-size: 15px;
+}
+
+.avviso {
+    margin: 20px 0;
+    padding: 4px 0 4px 16px;
+    border-left: 3px solid var(--arancio);
+}
+
+.avviso p {
+    margin-bottom: 0;
+}
+
+/* ---------- TABELLA ---------- */
+.scorrimento {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--linea);
+}
+
+th {
+    font-size: 13px;
+    color: var(--grigio);
+}
+
+/* ---------- GLOSSARIO ---------- */
+.glossario {
+    display: grid;
+    grid-template-columns: repeat(2, 480px);
+    gap: 0 40px;
+    margin-top: 16px;
+}
+
+.glossario div {
+    padding: 12px 0;
+    border-top: 1px solid var(--linea);
+}
+
+.glossario dt {
+    font-size: 15px;
+    color: var(--principale);
+}
+
+.glossario dd {
+    font-size: 15px;
+}
+
+footer {
+    padding-top: 40px;
+    font-size: 14px;
+    color: var(--grigio);
+    border-top: 1px solid var(--linea);
+}
+
+/* ---------- SCHERMI PIU' STRETTI ---------- */
+@media (max-width: 1040px) {
+    .contenitore {
+        width: 90%;
+    }
+
+    .indice, .colonne, .fasi, .glossario {
+        grid-template-columns: repeat(1, 100%);
+    }
+
+    /* i passi del flusso vanno uno sotto l'altro, senza frecce */
+    .flusso {
+        display: grid;
+        grid-template-columns: repeat(1, 100%);
+    }
+
+    .passo, .grande {
+        width: auto;
+    }
+
+    .freccia {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    h1 {
+        font-size: 40px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    .riga-barra {
+        grid-template-columns: 80px 150px 50px;
+        gap: 8px;
+    }
+}
