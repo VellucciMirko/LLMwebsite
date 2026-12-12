@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limiti e riferimenti · Anatomia di un LLM</title>
+    <meta name="description" content="Dove i modelli sbagliano, dove sta andando la ricerca e un glossario dei termini usati in tutta la guida.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="menu">
+  <a class="marchio" href="index.html">Anatomia di un LLM</a>
+  <div class="argomenti">
+    <div class="macro">
+      <a class="titolo-macro" href="basi.html">Le basi</a>
+      <div class="tendina">
+        <a href="basi.html#cosa"><span>01</span>Cos'è un LLM</a>
+        <a href="basi.html#token"><span>02</span>Token</a>
+        <a href="basi.html#embedding"><span>03</span>Embedding</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro" href="modello.html">Dentro il modello</a>
+      <div class="tendina">
+        <a href="modello.html#transformer"><span>04</span>Transformer e attenzione</a>
+        <a href="modello.html#addestramento"><span>05</span>Addestramento</a>
+        <a href="modello.html#generazione"><span>06</span>Generazione e temperatura</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro" href="strumenti.html">Strumenti</a>
+      <div class="tendina">
+        <a href="strumenti.html#contesto"><span>07</span>Contesto, RAG e agenti</a>
+        <a href="strumenti.html#mcp"><span>08</span>Il protocollo MCP</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro attivo" href="limiti.html">Limiti e riferimenti</a>
+      <div class="tendina">
+        <a href="limiti.html#limiti"><span>09</span>Limiti</a>
+        <a href="limiti.html#scala"><span>10</span>Scala e tendenze</a>
+        <a href="limiti.html#glossario"><span>11</span>Glossario</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="contenitore">
+  <header class="intro">
+    <h1>Limiti e riferimenti</h1>
+    <p class="introduzione">Dove i modelli sbagliano, dove sta andando la ricerca e un glossario dei termini usati in tutta la guida.</p>
+  </header>
+
+  <!-- 09 -->
+  <section class="sezione" id="limiti">
+    <div class="etichetta">09 · Cosa può andare storto</div>
+    <h2>Limiti da conoscere</h2>
+    <div class="scorrimento">
+    <table>
+      <thead><tr><th>Limite</th><th>Cosa succede</th><th>Cosa fare</th></tr></thead>
+      <tbody>
+        <tr><td><b>Allucinazioni</b></td><td>Il modello produce affermazioni plausibili ma false: citazioni, numeri, riferimenti inesistenti.</td><td>Verifica fatti importanti su fonti primarie. Chiedi riferimenti e controllali.</td></tr>
+        <tr><td><b>Data limite</b></td><td>La conoscenza si ferma alla data dei dati di addestramento.</td><td>Usa la ricerca web o allega i documenti per tutto ciò che è recente.</td></tr>
+        <tr><td><b>Sensibilità al prompt</b></td><td>Formulazioni diverse possono dare risposte diverse.</td><td>Descrivi con precisione compito, contesto e formato atteso.</td></tr>
+        <tr><td><b>Bias</b></td><td>I dati riflettono pregiudizi e squilibri, che il modello può riprodurre.</td><td>Controlla gli esiti su casi che riguardano persone e decisioni.</td></tr>
+        <tr><td><b>Ragionamento fragile</b></td><td>Può sbagliare calcoli lunghi o logica a più passaggi, anche dopo una spiegazione convincente.</td><td>Delega i calcoli a strumenti e verifica i passaggi.</td></tr>
+        <tr><td><b>Sicurezza</b></td><td>Testi ostili dentro documenti o pagine web possono contenere istruzioni che il modello scambia per comandi (<i>prompt injection</i>).</td><td>Limita i permessi degli agenti e non fidarti di contenuti esterni.</td></tr>
+        <tr><td><b>Dati personali</b></td><td>Quanto inserisci nel prompt viene trattato secondo le regole del servizio.</td><td>Non inviare dati sensibili a servizi che non hai valutato.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3 class="sottotitolo">Usarli bene</h3>
+    <ul class="elenco">
+      <li>Dai contesto: chi sei, a chi serve il testo, che cosa conta.</li>
+      <li>Mostra un esempio del risultato che vuoi, oppure specifica forma e lunghezza.</li>
+      <li>Spezza i compiti grandi in passaggi e controlla ogni passaggio.</li>
+      <li>Tratta la risposta come una bozza fatta da un collaboratore veloce, da rileggere prima di usarla.</li>
+    </ul>
+  </section>
+
+  <!-- 10 -->
+  <section class="sezione" id="scala">
+    <div class="etichetta">10 · Dove va la ricerca</div>
+    <h2>Scala e tendenze</h2>
+    <p>Le <b>leggi di scala</b> descrivono un risultato empirico: l'errore del modello cala in modo regolare al crescere di parametri, dati e calcolo. Studi del 2020 e del 2022 hanno mostrato che conta anche il bilanciamento: a parità di calcolo, un modello più piccolo addestrato su più dati può battere uno grande addestrato su pochi. Per dare un ordine di grandezza, GPT-3 nel 2020 aveva 175 miliardi di parametri.</p>
+    <div class="colonne">
+      <div>
+        <h3 class="sottotitolo primo">Mixture of Experts</h3>
+        <p>Il modello contiene molti «esperti» e per ogni token ne attiva solo alcuni. Ha tanti parametri in totale ma ne usa solo una parte a ogni passo, quindi costa meno in calcolo.</p>
+        <h3 class="sottotitolo">Modelli multimodali</h3>
+        <p>Immagini, audio e video vengono trasformati in token o embedding e passano per lo stesso tipo di architettura, così lo stesso modello risponde su testi, foto, grafici e voce.</p>
+        <h3 class="sottotitolo">Modelli che ragionano</h3>
+        <p>Alcuni modelli generano una lunga catena di passaggi intermedi prima della risposta, e spendono più calcolo al momento dell'uso. Funziona bene su matematica, codice e problemi a più passi, al prezzo di più token e più tempo.</p>
+      </div>
+      <div>
+        <h3 class="sottotitolo primo">Distillazione</h3>
+        <p>Un modello piccolo viene addestrato a imitare le risposte di uno grande. Si ottengono modelli più veloci e economici che mantengono buona parte delle capacità.</p>
+        <h3 class="sottotitolo">Quantizzazione</h3>
+        <p>I parametri vengono salvati con meno cifre (per esempio 8 o 4 bit invece di 16). Il modello occupa meno memoria e può girare su hardware modesto, con una piccola perdita di qualità.</p>
+        <h3 class="sottotitolo">Pesi aperti e pesi chiusi</h3>
+        <p>Alcuni modelli pubblicano i parametri, e chiunque può eseguirli e adattarli. Altri si usano solo tramite servizio. Cambiano controllo, costi, privacy e responsabilità di chi li adopera.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="sezione" id="glossario">
+    <div class="etichetta">11 · Riferimento rapido</div>
+    <h2>Glossario</h2>
+    <label>Cerca un termine
+    <input id="cercaTermine" type="search" placeholder="per esempio: contesto" autocomplete="off"></label>
+    <dl class="glossario" id="elencoGlossario"></dl>
+    <p class="nota" id="nessunTermine" hidden>Nessun termine trovato.</p>
+  </section>
+</div>
+<footer>
+  <p>&copy; El Ati Nizar - Vellucci Mirko</p>
+</footer>
+<script src="limiti.js"></script>
+</body>
+</html>

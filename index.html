@@ -4,14 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anatomia di un LLM</title>
-    <meta name="description" content="Guida in italiano ai modelli linguistici di grandi dimensioni (LLM) con demo interattive: generazione token per token, tokenizzazione, embedding, attenzione, temperatura, addestramento, limiti e glossario.">
+    <meta name="description" content="Guida in italiano ai modelli linguistici di grandi dimensioni (LLM): una demo interattiva per vedere come un modello sceglie il token successivo.">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="menu">
+  <a class="marchio" href="index.html">Anatomia di un LLM</a>
+  <div class="argomenti">
+    <div class="macro">
+      <a class="titolo-macro" href="basi.html">Le basi</a>
+      <div class="tendina">
+        <a href="basi.html#cosa"><span>01</span>Cos'è un LLM</a>
+        <a href="basi.html#token"><span>02</span>Token</a>
+        <a href="basi.html#embedding"><span>03</span>Embedding</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro" href="modello.html">Dentro il modello</a>
+      <div class="tendina">
+        <a href="modello.html#transformer"><span>04</span>Transformer e attenzione</a>
+        <a href="modello.html#addestramento"><span>05</span>Addestramento</a>
+        <a href="modello.html#generazione"><span>06</span>Generazione e temperatura</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro" href="strumenti.html">Strumenti</a>
+      <div class="tendina">
+        <a href="strumenti.html#contesto"><span>07</span>Contesto, RAG e agenti</a>
+        <a href="strumenti.html#mcp"><span>08</span>Il protocollo MCP</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro" href="limiti.html">Limiti e riferimenti</a>
+      <div class="tendina">
+        <a href="limiti.html#limiti"><span>09</span>Limiti</a>
+        <a href="limiti.html#scala"><span>10</span>Scala e tendenze</a>
+        <a href="limiti.html#glossario"><span>11</span>Glossario</a>
+      </div>
+    </div>
+  </div>
+</nav>
 <div class="contenitore">
-  <div class="barra"><span>Guida illustrata</span><span>Modelli linguistici di grandi dimensioni</span></div>
-
   <header class="intro">
     <h1>Anatomia di un LLM</h1>
     <p class="introduzione">Un modello linguistico legge una sequenza di pezzi di testo e stima <strong>quale pezzo viene dopo</strong>. Risposte, traduzioni e codice nascono ripetendo questo passo, un token alla volta.</p>
@@ -26,230 +60,12 @@
         <button class="pulsante chiaro" id="pulsanteRicomincia" type="button">Ricomincia</button>
       </div>
     </div>
-
-    <ol class="indice">
-      <li><a href="#cosa"><span>01</span>Cos'è un LLM</a></li>
-      <li><a href="#token"><span>02</span>Token</a></li>
-      <li><a href="#embedding"><span>03</span>Embedding</a></li>
-      <li><a href="#transformer"><span>04</span>Transformer e attenzione</a></li>
-      <li><a href="#addestramento"><span>05</span>Addestramento</a></li>
-      <li><a href="#generazione"><span>06</span>Generazione e temperatura</a></li>
-      <li><a href="#contesto"><span>07</span>Contesto, RAG e agenti</a></li>
-      <li><a href="#limiti"><span>08</span>Limiti</a></li>
-      <li><a href="#scala"><span>09</span>Scala e tendenze</a></li>
-      <li><a href="#glossario"><span>10</span>Glossario</a></li>
-    </ol>
   </header>
-
-  <!-- 01 -->
-  <section class="sezione" id="cosa">
-    <div class="etichetta">01 · Le basi</div>
-    <h2>Cos'è un modello linguistico di grandi dimensioni</h2>
-    <div class="colonne">
-      <div>
-        <p>La sigla LLM sta per <i>Large Language Model</i>. Ognuna delle tre parole ha un significato preciso.</p>
-        <ul class="elenco">
-          <li><b>Large</b>: il modello contiene da miliardi a migliaia di miliardi di <i>parametri</i>, cioè numeri regolati durante l'addestramento.</li>
-          <li><b>Language</b>: lavora su sequenze di testo. Molti modelli recenti accettano anche immagini, audio e video.</li>
-          <li><b>Model</b>: è una funzione matematica che riceve una sequenza e restituisce una distribuzione di probabilità sul token successivo.</li>
-        </ul>
-        <p>Un LLM non è un database di fatti e non è un motore di ricerca. Ha compresso regolarità statistiche del linguaggio e della conoscenza espressa nei testi su cui è stato addestrato. Per questo può scrivere in modo fluente e a volte sbagliare con sicurezza (vedi <a href="#limiti">Limiti</a>).</p>
-      </div>
-      <div>
-        <div class="insieme">Intelligenza artificiale
-          <div class="insieme">Machine learning
-            <div class="insieme">Reti neurali profonde
-              <div class="insieme">LLM</div>
-            </div>
-          </div>
-        </div>
-        <p class="nota">Gli LLM sono reti neurali profonde, che a loro volta sono una famiglia del machine learning.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 -->
-  <section class="sezione" id="token">
-    <div class="etichetta">02 · Dal testo ai numeri</div>
-    <h2>Il testo viene spezzato in token</h2>
-    <p>Il modello non vede lettere né parole. Vede <b>token</b>: frammenti di testo scelti da un vocabolario fisso, di solito da 30 mila a 250 mila voci. Parole comuni sono un solo token, parole rare vengono divise in più pezzi, e anche spazi e punteggiatura contano. Ogni token ha un numero identificativo, ed è quella sequenza di numeri a entrare nel modello.</p>
-    <p>I tokenizer reali (per esempio quelli basati su <i>byte-pair encoding</i>) imparano i frammenti più frequenti dai dati. La demo qui sotto usa una regola molto più semplice, quindi i confini saranno diversi da quelli di un tokenizer vero.</p>
-    <div class="riquadro">
-      <label>Scrivi un testo
-      <textarea id="testoInserito">Gli LLM trasformano il testo in token: anche le parole lunghissime come "anticostituzionalmente" vengono divise.</textarea></label>
-      <div id="testoSpezzato"></div>
-      <div class="statistiche"><span>Caratteri <b id="numCaratteri">0</b></span><span>Parole <b id="numParole">0</b></span><span>Token (stima) <b id="numToken">0</b></span></div>
-      <p class="nota">I puntini chiari indicano uno spazio all'inizio del token. Gli ID in basso sono d'esempio. Dato un testo, l'italiano richiede in genere più token dell'inglese, perché i vocabolari sono addestrati soprattutto su testo inglese.</p>
-    </div>
-    <p>Perché conta: i token sono l'unità di misura di tutto. La lunghezza della <a href="#contesto">finestra di contesto</a>, il costo di una chiamata API e la velocità di risposta si contano in token.</p>
-  </section>
-
-  <!-- 03 -->
-  <section class="sezione" id="embedding">
-    <div class="etichetta">03 · Dai numeri al significato</div>
-    <h2>Embedding: ogni token diventa un punto nello spazio</h2>
-    <p>Un ID come 24817 non dice nulla da solo. Il primo strato del modello sostituisce ogni ID con un vettore di molte componenti, tipicamente da qualche migliaio di numeri. Questi vettori si chiamano <b>embedding</b> e vengono appresi durante l'addestramento. Token usati in contesti simili finiscono vicini, e la vicinanza si misura con la similarità del coseno tra i vettori.</p>
-    <div class="colonne">
-      <div class="riquadro">
-        <h3>Mappa semplificata a 2 dimensioni</h3>
-        <p class="nota">Clicca un punto per vedere i suoi tre vicini. Le posizioni sono inventate per illustrare l'idea.</p>
-        <svg id="mappaEmbedding"></svg>
-        <p class="nota" id="infoMappa">Seleziona una parola.</p>
-      </div>
-      <div>
-        <p>Nei modelli veri lo spazio ha centinaia o migliaia di dimensioni, e le direzioni possono codificare relazioni. Il caso classico dei primi modelli di embedding è l'aritmetica tra vettori: il vettore di «re» meno «uomo» più «donna» finisce vicino a «regina».</p>
-        <p>Il significato di un token cambia con il contesto. «Banco» in «banco di scuola» e in «banco di pesci» parte dallo stesso embedding iniziale, ma gli strati successivi lo trasformano in due rappresentazioni diverse. Questo lavoro lo fa l'attenzione.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 -->
-  <section class="sezione" id="transformer">
-    <div class="etichetta">04 · L'architettura</div>
-    <h2>Il transformer e il meccanismo di attenzione</h2>
-    <p>Quasi tutti gli LLM usano l'architettura <b>transformer</b>, introdotta nel 2017 dall'articolo <i>Attention Is All You Need</i>. I modelli conversazionali sono in genere di tipo <i>decoder-only</i>: una pila di blocchi identici, ripetuti decine di volte.</p>
-    <div class="flusso">
-      <div class="passo"><b>Ingresso</b>Token</div><span class="freccia">→</span>
-      <div class="passo"><b>Strato 0</b>Embedding più posizione</div><span class="freccia">→</span>
-      <div class="passo grande"><b>× N blocchi</b>Ripetuti molte volte
-        <div class="interno"><span>Attenzione</span><span>Rete feed-forward</span></div>
-        <div class="nota">con connessioni residue e normalizzazione</div>
-      </div><span class="freccia">→</span>
-      <div class="passo"><b>Uscita</b>Punteggi (logit) su ogni token del vocabolario</div><span class="freccia">→</span>
-      <div class="passo"><b>Scelta</b>Prossimo token</div>
-    </div>
-    <div class="colonne">
-      <div>
-        <h3 class="sottotitolo primo">Attenzione</h3>
-        <p>Dentro ogni blocco, ogni token guarda gli altri token e decide quanto ciascuno conta per interpretarlo. Il risultato è una media pesata: un token con peso alto contribuisce molto alla nuova rappresentazione. Un modello ha molte «teste» di attenzione in parallelo, ciascuna libera di specializzarsi su relazioni diverse (accordo grammaticale, riferimenti, vicinanza).</p>
-        <p>Nei modelli generativi c'è una <b>maschera causale</b>: ogni token può guardare solo se stesso e quelli precedenti, mai quelli successivi. È ciò che permette di generare testo un token alla volta.</p>
-        <h3 class="sottotitolo">Rete feed-forward</h3>
-        <p>Dopo l'attenzione, ogni token passa da una piccola rete neurale che lo elabora da solo. Qui si trova gran parte dei parametri del modello.</p>
-      </div>
-      <div class="riquadro">
-        <h3>Chi guarda chi?</h3>
-        <p class="nota">Clicca un token. I pesi sono illustrativi, non estratti da un modello reale. Il token cerca nella frase quello che gli serve: provare «era» e «caldo».</p>
-        <div class="attenzione" id="fraseAttenzione"></div>
-        <p class="nota" id="infoAttenzione"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 -->
-  <section class="sezione" id="addestramento">
-    <div class="etichetta">05 · Come impara</div>
-    <h2>Addestramento: da un modello grezzo a un assistente</h2>
-    <p>All'inizio i parametri sono numeri casuali. L'addestramento li regola con un ciclo ripetuto miliardi di volte: il modello prevede il token successivo di un testo vero, si misura l'errore (la <i>loss</i>), e un algoritmo di discesa del gradiente sposta di poco ogni parametro nella direzione che riduce l'errore.</p>
-    <ol class="fasi">
-      <li><h3>Pre-addestramento</h3><p>Il modello impara a prevedere il token successivo su enormi raccolte di testo: pagine web, libri, articoli, codice. Richiede migliaia di acceleratori per settimane o mesi ed è la fase più costosa. Ne esce un modello che continua i testi ma non sa ancora conversare.</p></li>
-      <li><h3>Fine-tuning supervisionato</h3><p>Il modello viene addestrato su esempi curati di richiesta e risposta ideale. Impara il formato di un dialogo, a seguire le istruzioni e a rispondere nel tono giusto.</p></li>
-      <li><h3>Preferenze e rinforzo</h3><p>Persone o altri modelli confrontano più risposte e indicano la migliore. Tecniche come RLHF e DPO spingono il modello verso le risposte preferite: più utili, oneste e sicure.</p></li>
-      <li><h3>Rinforzo su compiti verificabili</h3><p>Per matematica e programmazione esiste un controllo automatico della soluzione. Il modello viene premiato quando arriva alla risposta corretta, e così impara a ragionare per passaggi più lunghi.</p></li>
-    </ol>
-    <p>Dopo l'addestramento seguono valutazioni con benchmark, test di sicurezza e prove di abuso condotte da gruppi dedicati (<i>red teaming</i>), prima della messa in produzione.</p>
-    <div class="avviso"><p><b>Cosa succede ai dati.</b> Il modello non conserva i testi come in un archivio. Memorizza regolarità statistiche nei parametri, ma passaggi molto ripetuti nei dati possono essere riprodotti quasi alla lettera. Per questo la qualità, la provenienza e la licenza dei dati sono temi centrali.</p></div>
-  </section>
-
-  <!-- 06 -->
-  <section class="sezione" id="generazione">
-    <div class="etichetta">06 · Quando risponde</div>
-    <h2>Generazione: un token alla volta, con un po' di caso</h2>
-    <p>Quando scrivi una domanda parte l'<b>inferenza</b>. Il modello elabora tutto il testo ricevuto, produce una distribuzione di probabilità sul token successivo, ne sceglie uno, lo aggiunge alla sequenza e ripete. Si ferma quando genera un token di fine risposta, incontra una sequenza di stop o raggiunge il limite di lunghezza. Per non rifare i calcoli sui token già visti, i sistemi conservano i risultati intermedi in una <i>KV cache</i>.</p>
-    <p>La scelta del token non è per forza il più probabile. Tre parametri controllano quanto caso entra nella scelta.</p>
-    <ul class="elenco">
-      <li><b>Temperatura</b>: divide i punteggi prima di trasformarli in probabilità. Valori bassi rendono le risposte più prevedibili, valori alti più varie.</li>
-      <li><b>Top-p</b>: tiene solo i token più probabili la cui somma raggiunge la soglia p, e scarta il resto.</li>
-      <li><b>Top-k</b>: tiene solo i k token più probabili.</li>
-    </ul>
-    <div class="riquadro">
-      <h3>Dopo «La capitale della Francia è»</h3>
-      <label>Temperatura: <span id="valoreTemperatura" class="monospazio">1.0</span>
-      <input id="temperatura" type="range" min="0.1" max="3" step="0.1" value="1"></label>
-      <div class="barre" id="barreTemperatura"></div>
-      <div class="pulsanti"><button class="pulsante" id="pulsanteEstrai" type="button">Estrai 20 campioni</button></div>
-      <div id="risultatoEstrazione"></div>
-      <p class="nota">Con temperatura bassa quasi ogni estrazione dà «Parigi». Alzandola compaiono alternative. Tecnicamente la temperatura 0 coincide con scegliere sempre il token più probabile (decodifica greedy). Il caso non è un difetto: serve a evitare risposte sempre identiche quando la domanda ammette più formulazioni.</p>
-    </div>
-  </section>
-
-  <!-- 07 -->
-  <section class="sezione" id="contesto">
-    <div class="etichetta">07 · Intorno al modello</div>
-    <h2>Contesto, memoria, RAG e agenti</h2>
-    <h3 class="sottotitolo primo">Finestra di contesto</h3>
-    <p>Il modello vede solo ciò che sta nella <b>finestra di contesto</b>: istruzioni, cronologia della conversazione, documenti allegati, risultati degli strumenti. Si misura in token e ha un limite. Il modello non ricorda da solo le conversazioni precedenti: a ogni richiesta l'applicazione gli rimanda il testo che serve, ed eventuali «memorie» sono note salvate dal sistema e reinserite nel contesto.</p>
-    <h3 class="sottotitolo">RAG</h3>
-    <p>La <i>retrieval-augmented generation</i> cerca prima i passaggi rilevanti in una base documentale (con ricerca per embedding o per parole chiave) e li inserisce nel contesto. Il modello risponde così sulla base di documenti aggiornati e verificabili invece che solo della memoria dei parametri.</p>
-    <h3 class="sottotitolo">Strumenti e agenti</h3>
-    <p>Un modello può chiedere di chiamare strumenti: una ricerca web, un calcolo, un database, l'esecuzione di codice. L'applicazione esegue la chiamata e restituisce il risultato nel contesto. Un <b>agente</b> ripete il ciclo decidere, usare uno strumento, leggere il risultato, finché il compito è completo. Più passaggi autonomi significano più occasioni di errore, quindi controlli e permessi contano.</p>
-  </section>
-
-  <!-- 08 -->
-  <section class="sezione" id="limiti">
-    <div class="etichetta">08 · Cosa può andare storto</div>
-    <h2>Limiti da conoscere</h2>
-    <div class="scorrimento">
-    <table>
-      <thead><tr><th>Limite</th><th>Cosa succede</th><th>Cosa fare</th></tr></thead>
-      <tbody>
-        <tr><td><b>Allucinazioni</b></td><td>Il modello produce affermazioni plausibili ma false: citazioni, numeri, riferimenti inesistenti.</td><td>Verifica fatti importanti su fonti primarie. Chiedi riferimenti e controllali.</td></tr>
-        <tr><td><b>Data limite</b></td><td>La conoscenza si ferma alla data dei dati di addestramento.</td><td>Usa la ricerca web o allega i documenti per tutto ciò che è recente.</td></tr>
-        <tr><td><b>Sensibilità al prompt</b></td><td>Formulazioni diverse possono dare risposte diverse.</td><td>Descrivi con precisione compito, contesto e formato atteso.</td></tr>
-        <tr><td><b>Bias</b></td><td>I dati riflettono pregiudizi e squilibri, che il modello può riprodurre.</td><td>Controlla gli esiti su casi che riguardano persone e decisioni.</td></tr>
-        <tr><td><b>Ragionamento fragile</b></td><td>Può sbagliare calcoli lunghi o logica a più passaggi, anche dopo una spiegazione convincente.</td><td>Delega i calcoli a strumenti e verifica i passaggi.</td></tr>
-        <tr><td><b>Sicurezza</b></td><td>Testi ostili dentro documenti o pagine web possono contenere istruzioni che il modello scambia per comandi (<i>prompt injection</i>).</td><td>Limita i permessi degli agenti e non fidarti di contenuti esterni.</td></tr>
-        <tr><td><b>Dati personali</b></td><td>Quanto inserisci nel prompt viene trattato secondo le regole del servizio.</td><td>Non inviare dati sensibili a servizi che non hai valutato.</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <h3 class="sottotitolo">Usarli bene</h3>
-    <ul class="elenco">
-      <li>Dai contesto: chi sei, a chi serve il testo, che cosa conta.</li>
-      <li>Mostra un esempio del risultato che vuoi, oppure specifica forma e lunghezza.</li>
-      <li>Spezza i compiti grandi in passaggi e controlla ogni passaggio.</li>
-      <li>Tratta la risposta come una bozza fatta da un collaboratore veloce, da rileggere prima di usarla.</li>
-    </ul>
-  </section>
-
-  <!-- 09 -->
-  <section class="sezione" id="scala">
-    <div class="etichetta">09 · Dove va la ricerca</div>
-    <h2>Scala e tendenze</h2>
-    <p>Le <b>leggi di scala</b> descrivono un risultato empirico: l'errore del modello cala in modo regolare al crescere di parametri, dati e calcolo. Studi del 2020 e del 2022 hanno mostrato che conta anche il bilanciamento: a parità di calcolo, un modello più piccolo addestrato su più dati può battere uno grande addestrato su pochi. Per dare un ordine di grandezza, GPT-3 nel 2020 aveva 175 miliardi di parametri.</p>
-    <div class="colonne">
-      <div>
-        <h3 class="sottotitolo primo">Mixture of Experts</h3>
-        <p>Il modello contiene molti «esperti» e per ogni token ne attiva solo alcuni. Ha tanti parametri in totale ma ne usa solo una parte a ogni passo, quindi costa meno in calcolo.</p>
-        <h3 class="sottotitolo">Modelli multimodali</h3>
-        <p>Immagini, audio e video vengono trasformati in token o embedding e passano per lo stesso tipo di architettura, così lo stesso modello risponde su testi, foto, grafici e voce.</p>
-        <h3 class="sottotitolo">Modelli che ragionano</h3>
-        <p>Alcuni modelli generano una lunga catena di passaggi intermedi prima della risposta, e spendono più calcolo al momento dell'uso. Funziona bene su matematica, codice e problemi a più passi, al prezzo di più token e più tempo.</p>
-      </div>
-      <div>
-        <h3 class="sottotitolo primo">Distillazione</h3>
-        <p>Un modello piccolo viene addestrato a imitare le risposte di uno grande. Si ottengono modelli più veloci e economici che mantengono buona parte delle capacità.</p>
-        <h3 class="sottotitolo">Quantizzazione</h3>
-        <p>I parametri vengono salvati con meno cifre (per esempio 8 o 4 bit invece di 16). Il modello occupa meno memoria e può girare su hardware modesto, con una piccola perdita di qualità.</p>
-        <h3 class="sottotitolo">Pesi aperti e pesi chiusi</h3>
-        <p>Alcuni modelli pubblicano i parametri, e chiunque può eseguirli e adattarli. Altri si usano solo tramite servizio. Cambiano controllo, costi, privacy e responsabilità di chi li adopera.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10 -->
-  <section class="sezione" id="glossario">
-    <div class="etichetta">10 · Riferimento rapido</div>
-    <h2>Glossario</h2>
-    <label>Cerca un termine
-    <input id="cercaTermine" type="search" placeholder="per esempio: contesto" autocomplete="off"></label>
-    <dl class="glossario" id="elencoGlossario"></dl>
-    <p class="nota" id="nessunTermine" hidden>Nessun termine trovato.</p>
-  </section>
-
-  <footer>
-    <p>Le demo sono semplificate a scopo didattico: dizionario, tokenizzazione, mappa degli embedding e pesi di attenzione non provengono da un modello reale. I dettagli dei sistemi commerciali cambiano spesso, i principi descritti qui restano stabili.</p>
-  </footer>
 </div>
-<script src="script.js"></script>
+<footer>
+  <p>&copy; El Ati Nizar - Vellucci Mirko</p>
+</footer>
+<script src="comune.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

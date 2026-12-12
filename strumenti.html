@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strumenti · Anatomia di un LLM</title>
+    <meta name="description" content="Un modello da solo conosce soltanto il testo su cui è stato addestrato. Qui vediamo come gli si danno documenti, strumenti e servizi esterni, e il protocollo MCP che li collega.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="menu">
+  <a class="marchio" href="index.html">Anatomia di un LLM</a>
+  <div class="argomenti">
+    <div class="macro">
+      <a class="titolo-macro" href="basi.html">Le basi</a>
+      <div class="tendina">
+        <a href="basi.html#cosa"><span>01</span>Cos'è un LLM</a>
+        <a href="basi.html#token"><span>02</span>Token</a>
+        <a href="basi.html#embedding"><span>03</span>Embedding</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro" href="modello.html">Dentro il modello</a>
+      <div class="tendina">
+        <a href="modello.html#transformer"><span>04</span>Transformer e attenzione</a>
+        <a href="modello.html#addestramento"><span>05</span>Addestramento</a>
+        <a href="modello.html#generazione"><span>06</span>Generazione e temperatura</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro attivo" href="strumenti.html">Strumenti</a>
+      <div class="tendina">
+        <a href="strumenti.html#contesto"><span>07</span>Contesto, RAG e agenti</a>
+        <a href="strumenti.html#mcp"><span>08</span>Il protocollo MCP</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro" href="limiti.html">Limiti e riferimenti</a>
+      <div class="tendina">
+        <a href="limiti.html#limiti"><span>09</span>Limiti</a>
+        <a href="limiti.html#scala"><span>10</span>Scala e tendenze</a>
+        <a href="limiti.html#glossario"><span>11</span>Glossario</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="contenitore">
+  <header class="intro">
+    <h1>Strumenti</h1>
+    <p class="introduzione">Un modello da solo conosce soltanto il testo su cui è stato addestrato. Qui vediamo come gli si danno documenti, strumenti e servizi esterni, e il protocollo MCP che li collega.</p>
+  </header>
+
+  <!-- 07 -->
+  <section class="sezione" id="contesto">
+    <div class="etichetta">07 · Intorno al modello</div>
+    <h2>Contesto, memoria, RAG e agenti</h2>
+    <h3 class="sottotitolo primo">Finestra di contesto</h3>
+    <p>Il modello vede solo ciò che sta nella <b>finestra di contesto</b>: istruzioni, cronologia della conversazione, documenti allegati, risultati degli strumenti. Si misura in token e ha un limite. Il modello non ricorda da solo le conversazioni precedenti: a ogni richiesta l'applicazione gli rimanda il testo che serve, ed eventuali «memorie» sono note salvate dal sistema e reinserite nel contesto.</p>
+    <h3 class="sottotitolo">RAG</h3>
+    <p>La <i>retrieval-augmented generation</i> cerca prima i passaggi rilevanti in una base documentale (con ricerca per embedding o per parole chiave) e li inserisce nel contesto. Il modello risponde così sulla base di documenti aggiornati e verificabili invece che solo della memoria dei parametri.</p>
+    <h3 class="sottotitolo">Strumenti e agenti</h3>
+    <p>Un modello può chiedere di chiamare strumenti: una ricerca web, un calcolo, un database, l'esecuzione di codice. L'applicazione esegue la chiamata e restituisce il risultato nel contesto. Un <b>agente</b> ripete il ciclo decidere, usare uno strumento, leggere il risultato, finché il compito è completo. Più passaggi autonomi significano più occasioni di errore, quindi controlli e permessi contano. Un modo standard per collegare gli strumenti ai modelli è il <a href="#mcp">protocollo MCP</a>.</p>
+  </section>
+
+  <!-- 08 -->
+  <section class="sezione" id="mcp">
+    <div class="etichetta">08 · Collegare gli strumenti</div>
+    <h2>MCP: un linguaggio comune tra modelli, strumenti e dati</h2>
+    <p>La sigla MCP sta per <i>Model Context Protocol</i>. È uno standard aperto, presentato da Anthropic a novembre 2024, che serve a collegare le applicazioni basate su modelli linguistici a strumenti e fonti di dati esterni.</p>
+    <p>Prima di MCP ogni applicazione doveva scrivere un collegamento su misura per ogni servizio: uno per il calendario, uno per il database, uno per i file. Con MCP chi costruisce un <b>server</b> per un servizio lo scrive una volta sola, e funziona con tutte le applicazioni che parlano questo protocollo. È come una presa standard: apparecchi diversi si collegano alla stessa presa.</p>
+
+    <h3 class="sottotitolo">Chi fa cosa</h3>
+    <div class="flusso">
+      <div class="passo"><b>Host</b>L'applicazione con il modello</div><span class="freccia">→</span>
+      <div class="passo"><b>Client MCP</b>Parla il protocollo con un server</div><span class="freccia">→</span>
+      <div class="passo"><b>Server MCP</b>Espone le funzioni di un servizio</div><span class="freccia">→</span>
+      <div class="passo"><b>Servizio</b>File, database, API</div>
+    </div>
+    <p>Il client è la parte dell'host che si collega a un server: ce n'è uno per ogni server collegato. Il modello non parla mai direttamente con il servizio, passa sempre dall'host.</p>
+
+    <h3 class="sottotitolo">Che cosa offre un server</h3>
+    <ul class="elenco">
+      <li><b>Strumenti</b> (<i>tools</i>): azioni che il modello può chiedere di eseguire, per esempio cercare un documento, creare un evento o interrogare un database.</li>
+      <li><b>Risorse</b> (<i>resources</i>): dati che l'applicazione può leggere e inserire nel contesto, come file, record o pagine.</li>
+      <li><b>Prompt</b>: modelli di istruzioni già pronti, che l'utente può scegliere per compiti ricorrenti.</li>
+    </ul>
+
+    <h3 class="sottotitolo">Come si parlano</h3>
+    <p>Client e server si scambiano messaggi in formato JSON (JSON-RPC 2.0). Il server può girare sul tuo computer, e allora comunica con l'applicazione tramite lo standard input e output (<i>stdio</i>), oppure su un computer remoto, raggiunto con HTTP. Qui sotto un esempio semplificato.</p>
+    <div class="colonne">
+      <div>
+        <p class="nota">Il client chiede di usare uno strumento</p>
+        <pre class="codice">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "cerca_documenti",
+    "arguments": { "testo": "verbale riunione" }
+  }
+}</pre>
+      </div>
+      <div>
+        <p class="nota">Il server risponde</p>
+        <pre class="codice">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      { "type": "text", "text": "Trovati 2 documenti" }
+    ]
+  }
+}</pre>
+      </div>
+    </div>
+
+    <h3 class="sottotitolo">Che cosa succede quando fai una richiesta</h3>
+    <ol class="fasi">
+      <li><h3>Scoperta</h3><p>Il client chiede al server che cosa sa fare e riceve l'elenco degli strumenti, ciascuno con una descrizione.</p></li>
+      <li><h3>Scelta</h3><p>Le descrizioni entrano nel contesto. Il modello legge la tua richiesta e decide se gli serve uno strumento.</p></li>
+      <li><h3>Chiamata</h3><p>Il modello indica lo strumento e i dati da dargli. Il client invia la richiesta e il server la esegue.</p></li>
+      <li><h3>Risultato</h3><p>La risposta del server torna nel contesto e il modello la usa per scrivere la risposta finale, oppure chiama un altro strumento.</p></li>
+    </ol>
+
+    <h3 class="sottotitolo">Un protocollo che cambia</h3>
+    <p>Le versioni della specifica prendono il nome dalla data di pubblicazione. Fino a fine novembre 2026 l'ultima versione stabile è la 2026-07-28. Il cambiamento principale è che il protocollo è diventato <i>senza stato</i>: ogni richiesta porta con sé le informazioni che servono, senza una fase iniziale di presentazione tra client e server, e così un server si distribuisce più facilmente su molte macchine. La stessa versione ha reso ufficiali le estensioni, tra cui MCP Apps e Tasks.</p>
+    <p>A dicembre 2025 Anthropic ha donato MCP alla Agentic AI Foundation, un fondo della Linux Foundation, perché resti uno standard aperto e guidato dalla comunità. Oggi lo usano applicazioni come Claude, ChatGPT, Gemini, Microsoft Copilot, VS Code e Cursor.</p>
+    <div class="avviso"><p><b>Attenzione ai permessi.</b> Un server MCP può compiere azioni vere, come leggere file o inviare messaggi. Le descrizioni degli strumenti e i loro risultati entrano nel contesto e possono contenere istruzioni ostili (<i>prompt injection</i>, vedi <a href="limiti.html#limiti">Limiti</a>). Collega solo server di cui ti fidi, dai i permessi minimi e fai confermare le azioni importanti.</p></div>
+  </section>
+</div>
+<footer>
+  <p>&copy; El Ati Nizar - Vellucci Mirko</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dentro il modello · Anatomia di un LLM</title>
+    <meta name="description" content="Come funziona il cuore del sistema: l'architettura transformer con il meccanismo di attenzione, come il modello impara durante l'addestramento e come sceglie la parola successiva.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="menu">
+  <a class="marchio" href="index.html">Anatomia di un LLM</a>
+  <div class="argomenti">
+    <div class="macro">
+      <a class="titolo-macro" href="basi.html">Le basi</a>
+      <div class="tendina">
+        <a href="basi.html#cosa"><span>01</span>Cos'è un LLM</a>
+        <a href="basi.html#token"><span>02</span>Token</a>
+        <a href="basi.html#embedding"><span>03</span>Embedding</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro attivo" href="modello.html">Dentro il modello</a>
+      <div class="tendina">
+        <a href="modello.html#transformer"><span>04</span>Transformer e attenzione</a>
+        <a href="modello.html#addestramento"><span>05</span>Addestramento</a>
+        <a href="modello.html#generazione"><span>06</span>Generazione e temperatura</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro" href="strumenti.html">Strumenti</a>
+      <div class="tendina">
+        <a href="strumenti.html#contesto"><span>07</span>Contesto, RAG e agenti</a>
+        <a href="strumenti.html#mcp"><span>08</span>Il protocollo MCP</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro" href="limiti.html">Limiti e riferimenti</a>
+      <div class="tendina">
+        <a href="limiti.html#limiti"><span>09</span>Limiti</a>
+        <a href="limiti.html#scala"><span>10</span>Scala e tendenze</a>
+        <a href="limiti.html#glossario"><span>11</span>Glossario</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="contenitore">
+  <header class="intro">
+    <h1>Dentro il modello</h1>
+    <p class="introduzione">Come funziona il cuore del sistema: l'architettura transformer con il meccanismo di attenzione, come il modello impara durante l'addestramento e come sceglie la parola successiva.</p>
+  </header>
+
+  <!-- 04 -->
+  <section class="sezione" id="transformer">
+    <div class="etichetta">04 · L'architettura</div>
+    <h2>Il transformer e il meccanismo di attenzione</h2>
+    <p>Quasi tutti gli LLM usano l'architettura <b>transformer</b>, introdotta nel 2017 dall'articolo <i>Attention Is All You Need</i>. I modelli conversazionali sono in genere di tipo <i>decoder-only</i>: una pila di blocchi identici, ripetuti decine di volte.</p>
+    <div class="flusso">
+      <div class="passo"><b>Ingresso</b>Token</div><span class="freccia">→</span>
+      <div class="passo"><b>Strato 0</b>Embedding più posizione</div><span class="freccia">→</span>
+      <div class="passo grande"><b>× N blocchi</b>Ripetuti molte volte
+        <div class="interno"><span>Attenzione</span><span>Rete feed-forward</span></div>
+        <div class="nota">con connessioni residue e normalizzazione</div>
+      </div><span class="freccia">→</span>
+      <div class="passo"><b>Uscita</b>Punteggi (logit) su ogni token del vocabolario</div><span class="freccia">→</span>
+      <div class="passo"><b>Scelta</b>Prossimo token</div>
+    </div>
+    <div class="colonne">
+      <div>
+        <h3 class="sottotitolo primo">Attenzione</h3>
+        <p>Dentro ogni blocco, ogni token guarda gli altri token e decide quanto ciascuno conta per interpretarlo. Il risultato è una media pesata: un token con peso alto contribuisce molto alla nuova rappresentazione. Un modello ha molte «teste» di attenzione in parallelo, ciascuna libera di specializzarsi su relazioni diverse (accordo grammaticale, riferimenti, vicinanza).</p>
+        <p>Nei modelli generativi c'è una <b>maschera causale</b>: ogni token può guardare solo se stesso e quelli precedenti, mai quelli successivi. È ciò che permette di generare testo un token alla volta.</p>
+        <h3 class="sottotitolo">Rete feed-forward</h3>
+        <p>Dopo l'attenzione, ogni token passa da una piccola rete neurale che lo elabora da solo. Qui si trova gran parte dei parametri del modello.</p>
+      </div>
+      <div class="riquadro">
+        <h3>Chi guarda chi?</h3>
+        <p class="nota">Clicca un token. I pesi sono illustrativi, non estratti da un modello reale. Il token cerca nella frase quello che gli serve: provare «era» e «caldo».</p>
+        <div class="attenzione" id="fraseAttenzione"></div>
+        <p class="nota" id="infoAttenzione"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sezione" id="addestramento">
+    <div class="etichetta">05 · Come impara</div>
+    <h2>Addestramento: da un modello grezzo a un assistente</h2>
+    <p>All'inizio i parametri sono numeri casuali. L'addestramento li regola con un ciclo ripetuto miliardi di volte: il modello prevede il token successivo di un testo vero, si misura l'errore (la <i>loss</i>), e un algoritmo di discesa del gradiente sposta di poco ogni parametro nella direzione che riduce l'errore.</p>
+    <ol class="fasi">
+      <li><h3>Pre-addestramento</h3><p>Il modello impara a prevedere il token successivo su enormi raccolte di testo: pagine web, libri, articoli, codice. Richiede migliaia di acceleratori per settimane o mesi ed è la fase più costosa. Ne esce un modello che continua i testi ma non sa ancora conversare.</p></li>
+      <li><h3>Fine-tuning supervisionato</h3><p>Il modello viene addestrato su esempi curati di richiesta e risposta ideale. Impara il formato di un dialogo, a seguire le istruzioni e a rispondere nel tono giusto.</p></li>
+      <li><h3>Preferenze e rinforzo</h3><p>Persone o altri modelli confrontano più risposte e indicano la migliore. Tecniche come RLHF e DPO spingono il modello verso le risposte preferite: più utili, oneste e sicure.</p></li>
+      <li><h3>Rinforzo su compiti verificabili</h3><p>Per matematica e programmazione esiste un controllo automatico della soluzione. Il modello viene premiato quando arriva alla risposta corretta, e così impara a ragionare per passaggi più lunghi.</p></li>
+    </ol>
+    <p>Dopo l'addestramento seguono valutazioni con benchmark, test di sicurezza e prove di abuso condotte da gruppi dedicati (<i>red teaming</i>), prima della messa in produzione.</p>
+    <div class="avviso"><p><b>Cosa succede ai dati.</b> Il modello non conserva i testi come in un archivio. Memorizza regolarità statistiche nei parametri, ma passaggi molto ripetuti nei dati possono essere riprodotti quasi alla lettera. Per questo la qualità, la provenienza e la licenza dei dati sono temi centrali.</p></div>
+  </section>
+
+  <!-- 06 -->
+  <section class="sezione" id="generazione">
+    <div class="etichetta">06 · Quando risponde</div>
+    <h2>Generazione: un token alla volta, con un po' di caso</h2>
+    <p>Quando scrivi una domanda parte l'<b>inferenza</b>. Il modello elabora tutto il testo ricevuto, produce una distribuzione di probabilità sul token successivo, ne sceglie uno, lo aggiunge alla sequenza e ripete. Si ferma quando genera un token di fine risposta, incontra una sequenza di stop o raggiunge il limite di lunghezza. Per non rifare i calcoli sui token già visti, i sistemi conservano i risultati intermedi in una <i>KV cache</i>.</p>
+    <p>La scelta del token non è per forza il più probabile. Tre parametri controllano quanto caso entra nella scelta.</p>
+    <ul class="elenco">
+      <li><b>Temperatura</b>: divide i punteggi prima di trasformarli in probabilità. Valori bassi rendono le risposte più prevedibili, valori alti più varie.</li>
+      <li><b>Top-p</b>: tiene solo i token più probabili la cui somma raggiunge la soglia p, e scarta il resto.</li>
+      <li><b>Top-k</b>: tiene solo i k token più probabili.</li>
+    </ul>
+    <div class="riquadro">
+      <h3>Dopo «La capitale della Francia è»</h3>
+      <label>Temperatura: <span id="valoreTemperatura" class="monospazio">1.0</span>
+      <input id="temperatura" type="range" min="0.1" max="3" step="0.1" value="1"></label>
+      <div class="barre" id="barreTemperatura"></div>
+      <div class="pulsanti"><button class="pulsante" id="pulsanteEstrai" type="button">Estrai 20 campioni</button></div>
+      <div id="risultatoEstrazione"></div>
+      <p class="nota">Con temperatura bassa quasi ogni estrazione dà «Parigi». Alzandola compaiono alternative. Tecnicamente la temperatura 0 coincide con scegliere sempre il token più probabile (decodifica greedy). Il caso non è un difetto: serve a evitare risposte sempre identiche quando la domanda ammette più formulazioni.</p>
+    </div>
+  </section>
+</div>
+<footer>
+  <p>&copy; El Ati Nizar - Vellucci Mirko</p>
+</footer>
+<script src="comune.js"></script>
+<script src="modello.js"></script>
+</body>
+</html>
