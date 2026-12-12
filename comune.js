@@ -17,27 +17,25 @@ function estrai(opzioni) {
 // Crea una riga con nome, barra e percentuale.
 // p e' un numero tra 0 e 1. Se cliccabile e' true la riga e' un bottone.
 function creaRiga(nome, p, cliccabile) {
-    let riga;
+    const riga = document.createElement("div");
     if (cliccabile === true) {
-        riga = document.createElement("button");
-        riga.type = "button";
+        riga.className = "riga-barra cliccabile";
     } else {
-        riga = document.createElement("div");
+        riga.className = "riga-barra";
     }
-    riga.className = "riga-barra";
 
-    const etichetta = document.createElement("span");
+    const etichetta = document.createElement("div");
     etichetta.className = "nome";
     etichetta.textContent = nome;
 
-    const traccia = document.createElement("span");
+    const traccia = document.createElement("div");
     traccia.className = "traccia";
-    const riempimento = document.createElement("span");
+    const riempimento = document.createElement("div");
     riempimento.className = "riempimento";
     riempimento.style.width = (p * 100).toFixed(1) + "%";
     traccia.appendChild(riempimento);
 
-    const percentuale = document.createElement("span");
+    const percentuale = document.createElement("div");
     percentuale.className = "percentuale";
     if (p < 0.1) {
         percentuale.textContent = (p * 100).toFixed(1) + "%";

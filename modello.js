@@ -160,7 +160,7 @@ function estraiVenti() {
 
     uscitaEstrazione.textContent = "";
     for (let k = 0; k < 20; k++) {
-        const token = document.createElement("span");
+        const token = document.createElement("code");
         token.className = "token";
         token.textContent = estrai(opzioni);
         uscitaEstrazione.appendChild(token);

@@ -111,12 +111,12 @@ function mostraToken() {
 
     for (let i = 0; i < pezzi.length; i++) {
         const pezzo = pezzi[i];
-        const token = document.createElement("span");
+        const token = document.createElement("code");
         token.className = "token";
 
         if (pezzo.charAt(0) === " ") {
             // lo spazio iniziale si vede come un puntino chiaro
-            const puntino = document.createElement("span");
+            const puntino = document.createElement("code");
             puntino.className = "spazio";
             puntino.textContent = "·";
             token.appendChild(puntino);

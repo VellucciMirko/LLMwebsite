@@ -1,9 +1,7 @@
 /* Limiti e riferimenti: glossario */
 
 /* ========== ELEMENTI DELLA PAGINA ========== */
-const cercaGlossario = document.getElementById("cercaTermine");
 const scatolaGlossario = document.getElementById("elencoGlossario");
-const nessunTermine = document.getElementById("nessunTermine");
 
 
 /* ========== GLOSSARIO ========== */
@@ -38,33 +36,16 @@ const glossario = [
 ];
 
 function mostraGlossario() {
-    const ricerca = cercaGlossario.value.trim().toLowerCase();
-    scatolaGlossario.textContent = "";
-    let trovati = 0;
-
     for (let i = 0; i < glossario.length; i++) {
-        const termine = glossario[i][0];
-        const spiegazione = glossario[i][1];
-
-        // se c'e' una ricerca e non compare ne' nel termine ne' nella spiegazione, salto
-        if (ricerca !== "" && (termine + " " + spiegazione).toLowerCase().indexOf(ricerca) < 0) {
-            continue;
-        }
-        trovati++;
-
         const riquadro = document.createElement("div");
         const dt = document.createElement("dt");
         const dd = document.createElement("dd");
-        dt.textContent = termine;
-        dd.textContent = spiegazione;
+        dt.textContent = glossario[i][0];
+        dd.textContent = glossario[i][1];
         riquadro.appendChild(dt);
         riquadro.appendChild(dd);
         scatolaGlossario.appendChild(riquadro);
     }
-
-    // il messaggio "Nessun termine trovato" si vede solo se non c'e' nessun risultato
-    nessunTermine.hidden = trovati > 0;
 }
 
-cercaGlossario.addEventListener("input", mostraGlossario);
 mostraGlossario();

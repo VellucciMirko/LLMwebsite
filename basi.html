@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Le basi · Anatomia di un LLM</title>
+    <title>Le basi - Anatomia di un LLM</title>
     <meta name="description" content="Come un modello linguistico trasforma il testo in numeri: che cos'è un LLM, come il testo si divide in token e come le parole diventano punti in uno spazio di significati.">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="style.css">
@@ -15,32 +15,32 @@
     <div class="macro">
       <a class="titolo-macro attivo" href="basi.html">Le basi</a>
       <div class="tendina">
-        <a href="basi.html#cosa"><span>01</span>Cos'è un LLM</a>
-        <a href="basi.html#token"><span>02</span>Token</a>
-        <a href="basi.html#embedding"><span>03</span>Embedding</a>
+        <a href="basi.html#cosa">01 - Cos'è un LLM</a>
+        <a href="basi.html#token">02 - Token</a>
+        <a href="basi.html#embedding">03 - Embedding</a>
       </div>
     </div>
     <div class="macro">
       <a class="titolo-macro" href="modello.html">Dentro il modello</a>
       <div class="tendina">
-        <a href="modello.html#transformer"><span>04</span>Transformer e attenzione</a>
-        <a href="modello.html#addestramento"><span>05</span>Addestramento</a>
-        <a href="modello.html#generazione"><span>06</span>Generazione e temperatura</a>
+        <a href="modello.html#transformer">04 - Transformer e attenzione</a>
+        <a href="modello.html#addestramento">05 - Addestramento</a>
+        <a href="modello.html#generazione">06 - Generazione e temperatura</a>
       </div>
     </div>
     <div class="macro">
       <a class="titolo-macro" href="strumenti.html">Strumenti</a>
       <div class="tendina">
-        <a href="strumenti.html#contesto"><span>07</span>Contesto, RAG e agenti</a>
-        <a href="strumenti.html#mcp"><span>08</span>Il protocollo MCP</a>
+        <a href="strumenti.html#contesto">07 - Contesto, RAG e agenti</a>
+        <a href="strumenti.html#mcp">08 - Il protocollo MCP</a>
       </div>
     </div>
     <div class="macro">
       <a class="titolo-macro" href="limiti.html">Limiti e riferimenti</a>
       <div class="tendina">
-        <a href="limiti.html#limiti"><span>09</span>Limiti</a>
-        <a href="limiti.html#scala"><span>10</span>Scala e tendenze</a>
-        <a href="limiti.html#glossario"><span>11</span>Glossario</a>
+        <a href="limiti.html#limiti">09 - Limiti</a>
+        <a href="limiti.html#scala">10 - Scala e tendenze</a>
+        <a href="limiti.html#glossario">11 - Glossario</a>
       </div>
     </div>
   </div>
@@ -53,7 +53,7 @@
 
   <!-- 01 -->
   <section class="sezione" id="cosa">
-    <div class="etichetta">01 · Le basi</div>
+    <div class="etichetta">01 - Le basi</div>
     <h2>Cos'è un modello linguistico di grandi dimensioni</h2>
     <div class="colonne">
       <div>
@@ -80,7 +80,7 @@
 
   <!-- 02 -->
   <section class="sezione" id="token">
-    <div class="etichetta">02 · Dal testo ai numeri</div>
+    <div class="etichetta">02 - Dal testo ai numeri</div>
     <h2>Il testo viene spezzato in token</h2>
     <p>Il modello non vede lettere né parole. Vede <b>token</b>: frammenti di testo scelti da un vocabolario fisso, di solito da 30 mila a 250 mila voci. Parole comuni sono un solo token, parole rare vengono divise in più pezzi, e anche spazi e punteggiatura contano. Ogni token ha un numero identificativo, ed è quella sequenza di numeri a entrare nel modello.</p>
     <p>I tokenizer reali (per esempio quelli basati su <i>byte-pair encoding</i>) imparano i frammenti più frequenti dai dati. La demo qui sotto usa una regola molto più semplice, quindi i confini saranno diversi da quelli di un tokenizer vero.</p>
@@ -88,7 +88,7 @@
       <label>Scrivi un testo
       <textarea id="testoInserito">Gli LLM trasformano il testo in token: anche le parole lunghissime come "anticostituzionalmente" vengono divise.</textarea></label>
       <div id="testoSpezzato"></div>
-      <div class="statistiche"><span>Caratteri <b id="numCaratteri">0</b></span><span>Parole <b id="numParole">0</b></span><span>Token (stima) <b id="numToken">0</b></span></div>
+      <div class="statistiche"><div>Caratteri <b id="numCaratteri">0</b></div><div>Parole <b id="numParole">0</b></div><div>Token (stima) <b id="numToken">0</b></div></div>
       <p class="nota">I puntini chiari indicano uno spazio all'inizio del token. Gli ID in basso sono d'esempio. Dato un testo, l'italiano richiede in genere più token dell'inglese, perché i vocabolari sono addestrati soprattutto su testo inglese.</p>
     </div>
     <p>Perché conta: i token sono l'unità di misura di tutto. La lunghezza della <a href="strumenti.html#contesto">finestra di contesto</a>, il costo di una chiamata API e la velocità di risposta si contano in token.</p>
@@ -96,7 +96,7 @@
 
   <!-- 03 -->
   <section class="sezione" id="embedding">
-    <div class="etichetta">03 · Dai numeri al significato</div>
+    <div class="etichetta">03 - Dai numeri al significato</div>
     <h2>Embedding: ogni token diventa un punto nello spazio</h2>
     <p>Un ID come 24817 non dice nulla da solo. Il primo strato del modello sostituisce ogni ID con un vettore di molte componenti, tipicamente da qualche migliaio di numeri. Questi vettori si chiamano <b>embedding</b> e vengono appresi durante l'addestramento. Token usati in contesti simili finiscono vicini, e la vicinanza si misura con la similarità del coseno tra i vettori.</p>
     <div class="colonne">

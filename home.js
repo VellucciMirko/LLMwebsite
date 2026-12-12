@@ -48,7 +48,7 @@ function mostraFrase() {
     barreInizio.textContent = "";
 
     for (let i = 0; i < frase.length; i++) {
-        const token = document.createElement("span");
+        const token = document.createElement("code");
         token.className = "token";
         token.textContent = frase[i];
         fraseInizio.appendChild(token);

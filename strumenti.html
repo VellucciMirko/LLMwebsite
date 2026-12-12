@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Strumenti · Anatomia di un LLM</title>
+    <title>Strumenti - Anatomia di un LLM</title>
     <meta name="description" content="Un modello da solo conosce soltanto il testo su cui è stato addestrato. Qui vediamo come gli si danno documenti, strumenti e servizi esterni, e il protocollo MCP che li collega.">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="style.css">
@@ -15,32 +15,32 @@
     <div class="macro">
       <a class="titolo-macro" href="basi.html">Le basi</a>
       <div class="tendina">
-        <a href="basi.html#cosa"><span>01</span>Cos'è un LLM</a>
-        <a href="basi.html#token"><span>02</span>Token</a>
-        <a href="basi.html#embedding"><span>03</span>Embedding</a>
+        <a href="basi.html#cosa">01 - Cos'è un LLM</a>
+        <a href="basi.html#token">02 - Token</a>
+        <a href="basi.html#embedding">03 - Embedding</a>
       </div>
     </div>
     <div class="macro">
       <a class="titolo-macro" href="modello.html">Dentro il modello</a>
       <div class="tendina">
-        <a href="modello.html#transformer"><span>04</span>Transformer e attenzione</a>
-        <a href="modello.html#addestramento"><span>05</span>Addestramento</a>
-        <a href="modello.html#generazione"><span>06</span>Generazione e temperatura</a>
+        <a href="modello.html#transformer">04 - Transformer e attenzione</a>
+        <a href="modello.html#addestramento">05 - Addestramento</a>
+        <a href="modello.html#generazione">06 - Generazione e temperatura</a>
       </div>
     </div>
     <div class="macro">
       <a class="titolo-macro attivo" href="strumenti.html">Strumenti</a>
       <div class="tendina">
-        <a href="strumenti.html#contesto"><span>07</span>Contesto, RAG e agenti</a>
-        <a href="strumenti.html#mcp"><span>08</span>Il protocollo MCP</a>
+        <a href="strumenti.html#contesto">07 - Contesto, RAG e agenti</a>
+        <a href="strumenti.html#mcp">08 - Il protocollo MCP</a>
       </div>
     </div>
     <div class="macro">
       <a class="titolo-macro" href="limiti.html">Limiti e riferimenti</a>
       <div class="tendina">
-        <a href="limiti.html#limiti"><span>09</span>Limiti</a>
-        <a href="limiti.html#scala"><span>10</span>Scala e tendenze</a>
-        <a href="limiti.html#glossario"><span>11</span>Glossario</a>
+        <a href="limiti.html#limiti">09 - Limiti</a>
+        <a href="limiti.html#scala">10 - Scala e tendenze</a>
+        <a href="limiti.html#glossario">11 - Glossario</a>
       </div>
     </div>
   </div>
@@ -53,7 +53,7 @@
 
   <!-- 07 -->
   <section class="sezione" id="contesto">
-    <div class="etichetta">07 · Intorno al modello</div>
+    <div class="etichetta">07 - Intorno al modello</div>
     <h2>Contesto, memoria, RAG e agenti</h2>
     <h3 class="sottotitolo primo">Finestra di contesto</h3>
     <p>Il modello vede solo ciò che sta nella <b>finestra di contesto</b>: istruzioni, cronologia della conversazione, documenti allegati, risultati degli strumenti. Si misura in token e ha un limite. Il modello non ricorda da solo le conversazioni precedenti: a ogni richiesta l'applicazione gli rimanda il testo che serve, ed eventuali «memorie» sono note salvate dal sistema e reinserite nel contesto.</p>
@@ -65,16 +65,16 @@
 
   <!-- 08 -->
   <section class="sezione" id="mcp">
-    <div class="etichetta">08 · Collegare gli strumenti</div>
+    <div class="etichetta">08 - Collegare gli strumenti</div>
     <h2>MCP: un linguaggio comune tra modelli, strumenti e dati</h2>
     <p>La sigla MCP sta per <i>Model Context Protocol</i>. È uno standard aperto, presentato da Anthropic a novembre 2024, che serve a collegare le applicazioni basate su modelli linguistici a strumenti e fonti di dati esterni.</p>
     <p>Prima di MCP ogni applicazione doveva scrivere un collegamento su misura per ogni servizio: uno per il calendario, uno per il database, uno per i file. Con MCP chi costruisce un <b>server</b> per un servizio lo scrive una volta sola, e funziona con tutte le applicazioni che parlano questo protocollo. È come una presa standard: apparecchi diversi si collegano alla stessa presa.</p>
 
     <h3 class="sottotitolo">Chi fa cosa</h3>
     <div class="flusso">
-      <div class="passo"><b>Host</b>L'applicazione con il modello</div><span class="freccia">→</span>
-      <div class="passo"><b>Client MCP</b>Parla il protocollo con un server</div><span class="freccia">→</span>
-      <div class="passo"><b>Server MCP</b>Espone le funzioni di un servizio</div><span class="freccia">→</span>
+      <div class="passo"><b>Host</b>L'applicazione con il modello</div><div class="freccia">→</div>
+      <div class="passo"><b>Client MCP</b>Parla il protocollo con un server</div><div class="freccia">→</div>
+      <div class="passo"><b>Server MCP</b>Espone le funzioni di un servizio</div><div class="freccia">→</div>
       <div class="passo"><b>Servizio</b>File, database, API</div>
     </div>
     <p>Il client è la parte dell'host che si collega a un server: ce n'è uno per ogni server collegato. Il modello non parla mai direttamente con il servizio, passa sempre dall'host.</p>
@@ -91,27 +91,31 @@
     <div class="colonne">
       <div>
         <p class="nota">Il client chiede di usare uno strumento</p>
-        <pre class="codice">{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "method": "tools/call",
-  "params": {
-    "name": "cerca_documenti",
-    "arguments": { "testo": "verbale riunione" }
-  }
-}</pre>
+        <div class="codice">
+          <code>{</code>
+          <code class="rientro1">"jsonrpc": "2.0",</code>
+          <code class="rientro1">"id": 1,</code>
+          <code class="rientro1">"method": "tools/call",</code>
+          <code class="rientro1">"params": {</code>
+          <code class="rientro2">"name": "cerca_documenti",</code>
+          <code class="rientro2">"arguments": { "testo": "verbale riunione" }</code>
+          <code class="rientro1">}</code>
+          <code>}</code>
+        </div>
       </div>
       <div>
         <p class="nota">Il server risponde</p>
-        <pre class="codice">{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "result": {
-    "content": [
-      { "type": "text", "text": "Trovati 2 documenti" }
-    ]
-  }
-}</pre>
+        <div class="codice">
+          <code>{</code>
+          <code class="rientro1">"jsonrpc": "2.0",</code>
+          <code class="rientro1">"id": 1,</code>
+          <code class="rientro1">"result": {</code>
+          <code class="rientro2">"content": [</code>
+          <code class="rientro3">{ "type": "text", "text": "Trovati 2 documenti" }</code>
+          <code class="rientro2">]</code>
+          <code class="rientro1">}</code>
+          <code>}</code>
+        </div>
       </div>
     </div>
 

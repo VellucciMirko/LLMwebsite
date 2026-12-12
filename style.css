@@ -75,7 +75,7 @@ a {
 /* tutti i testi con il carattere "a macchina" */
 .etichetta, .monospazio, .token, .nome, .percentuale,
 .passo b, .statistiche, .insieme, th, .glossario dt,
-.attenzione button, svg text, .tendina span, .codice {
+.attenzione button, svg text, .codice, .codice code {
     font-family: 'IBM Plex Mono', monospace;
 }
 
@@ -173,12 +173,6 @@ h1 {
 .tendina a:hover {
     color: var(--principale);
     background-color: var(--principale-chiaro);
-}
-
-.tendina span {
-    margin-right: 8px;
-    font-size: 12px;
-    color: var(--principale);
 }
 
 /* ---------- SEZIONI ---------- */
@@ -316,13 +310,14 @@ h2 {
     gap: 12px;
     align-items: center;
     padding: 2px 0;
-    text-align: left;
-    color: var(--testo);
-    background: none;
-    border: 0;
 }
 
-.riga-barra:hover .nome {
+/* righe che si possono cliccare (modello in miniatura) */
+.cliccabile {
+    cursor: pointer;
+}
+
+.cliccabile:hover .nome {
     color: var(--principale);
 }
 
@@ -459,7 +454,7 @@ textarea {
     margin-top: 8px;
 }
 
-.interno span {
+.interno div {
     width: 50%;
     padding: 6px 8px;
     font-size: 14px;
@@ -533,6 +528,23 @@ svg text {
     border: 1px solid var(--linea);
     border-radius: 8px;
     overflow-x: auto;
+}
+
+/* ogni riga di codice e' un blocco a se'; il rientro si fa con il margine */
+.codice code {
+    display: block;
+}
+
+.rientro1 {
+    margin-left: 20px;
+}
+
+.rientro2 {
+    margin-left: 40px;
+}
+
+.rientro3 {
+    margin-left: 60px;
 }
 
 /* ---------- ADDESTRAMENTO ---------- */
