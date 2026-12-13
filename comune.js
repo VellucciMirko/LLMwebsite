@@ -1,9 +1,9 @@
-/* Funzioni usate da piu' pagine: vanno caricate prima dello script della pagina */
+/* Funzioni usate da piu' pagine*/
 
 // Sceglie una parola a caso, tenendo conto delle probabilita'.
 // opzioni = [["gatto", 0.42], ["cielo", 0.28], ...]
 function estrai(opzioni) {
-    const casuale = Math.random();
+    let casuale = Math.random();
     let somma = 0;
     for (let i = 0; i < opzioni.length; i++) {
         somma = somma + opzioni[i][1];
@@ -15,27 +15,28 @@ function estrai(opzioni) {
 }
 
 // Crea una riga con nome, barra e percentuale.
-// p e' un numero tra 0 e 1. Se cliccabile e' true la riga e' un bottone.
+// p e' un numero tra 0 e 1. Se cliccabile e' true la riga si puo' cliccare.
 function creaRiga(nome, p, cliccabile) {
-    const riga = document.createElement("div");
+    let riga = document.createElement("div");
     if (cliccabile === true) {
         riga.className = "riga-barra cliccabile";
     } else {
         riga.className = "riga-barra";
     }
 
-    const etichetta = document.createElement("div");
+    let etichetta = document.createElement("div");
     etichetta.className = "nome";
     etichetta.textContent = nome;
 
-    const traccia = document.createElement("div");
-    traccia.className = "traccia";
-    const riempimento = document.createElement("div");
+    let barraSfondo = document.createElement("div");
+    barraSfondo.className = "barra-sfondo";
+    let riempimento = document.createElement("div");
     riempimento.className = "riempimento";
-    riempimento.style.width = (p * 100).toFixed(1) + "%";
-    traccia.appendChild(riempimento);
+    let larghezza = (p * 100).toFixed(1); // 0.42 diventa il testo "42.0"
+    riempimento.style.width = larghezza + "%";
+    barraSfondo.appendChild(riempimento);
 
-    const percentuale = document.createElement("div");
+    let percentuale = document.createElement("div");
     percentuale.className = "percentuale";
     if (p < 0.1) {
         percentuale.textContent = (p * 100).toFixed(1) + "%";
@@ -44,7 +45,7 @@ function creaRiga(nome, p, cliccabile) {
     }
 
     riga.appendChild(etichetta);
-    riga.appendChild(traccia);
+    riga.appendChild(barraSfondo);
     riga.appendChild(percentuale);
     return riga;
 }

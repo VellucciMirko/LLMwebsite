@@ -1,12 +1,8 @@
-/* Limiti e riferimenti: glossario */
-
-/* ========== ELEMENTI DELLA PAGINA ========== */
-const scatolaGlossario = document.getElementById("elencoGlossario");
+let scatolaGlossario = document.getElementById("elencoGlossario");
 
 
-/* ========== GLOSSARIO ========== */
-
-const glossario = [
+/* GLOSSARIO */
+let glossario = [
     ["Agente", "Sistema in cui il modello decide i passi, usa strumenti e legge i risultati finché il compito è finito."],
     ["Allucinazione", "Affermazione plausibile ma falsa prodotta dal modello."],
     ["Attenzione", "Meccanismo con cui ogni token pesa gli altri per costruire la propria rappresentazione."],
@@ -37,9 +33,9 @@ const glossario = [
 
 function mostraGlossario() {
     for (let i = 0; i < glossario.length; i++) {
-        const riquadro = document.createElement("div");
-        const dt = document.createElement("dt");
-        const dd = document.createElement("dd");
+        let riquadro = document.createElement("div");
+        let dt = document.createElement("dt");
+        let dd = document.createElement("dd");
         dt.textContent = glossario[i][0];
         dd.textContent = glossario[i][1];
         riquadro.appendChild(dt);

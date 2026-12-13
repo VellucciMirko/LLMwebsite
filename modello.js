@@ -1,21 +1,16 @@
-/* Dentro il modello: attenzione e temperatura */
+let scatolaAttenzione = document.getElementById("fraseAttenzione");
+let infoAttenzione = document.getElementById("infoAttenzione");
+let cursoreTemperatura = document.getElementById("temperatura");
+let valoreTemperatura = document.getElementById("valoreTemperatura");
+let barreTemperatura = document.getElementById("barreTemperatura");
+let bottoneEstrai = document.getElementById("pulsanteEstrai");
+let uscitaEstrazione = document.getElementById("risultatoEstrazione");
 
-/* ========== ELEMENTI DELLA PAGINA ========== */
-const scatolaAttenzione = document.getElementById("fraseAttenzione");
-const infoAttenzione = document.getElementById("infoAttenzione");
-const cursoreTemperatura = document.getElementById("temperatura");
-const valoreTemperatura = document.getElementById("valoreTemperatura");
-const barreTemperatura = document.getElementById("barreTemperatura");
-const bottoneEstrai = document.getElementById("pulsanteEstrai");
-const uscitaEstrazione = document.getElementById("risultatoEstrazione");
-
-
-/* ========== 4. ATTENZIONE ========== */
-
-const parole = ["Il", "gatto", "non", "ha", "bevuto", "il", "latte", "perché", "era", "troppo", "caldo"];
+/* 4. ATTENZIONE */
+let parole = ["Il", "gatto", "non", "ha", "bevuto", "il", "latte", "perché", "era", "troppo", "caldo"];
 
 // Pesi inventati per alcune parole (la chiave e' il numero della parola)
-const pesi = {
+let pesi = {
     1: [0.4, 0.6],
     4: [0.05, 0.38, 0.2, 0.17, 0.2],
     6: [0.03, 0.1, 0.05, 0.07, 0.3, 0.25, 0.2],
@@ -23,7 +18,7 @@ const pesi = {
     10: [0.01, 0.05, 0.01, 0.01, 0.04, 0.01, 0.38, 0.04, 0.17, 0.2, 0.08]
 };
 
-const spiegazioni = {
+let spiegazioni = {
     8: "«era» punta soprattutto su «latte»: è il latte a essere caldo, non il gatto. È il tipo di collegamento che l'attenzione rende possibile.",
     10: "«caldo» si lega a «latte» e a «era», che insieme dicono che cosa è caldo.",
     4: "«bevuto» guarda «gatto» (chi beve) e se stesso.",
@@ -36,10 +31,10 @@ function calcolaPesi(i) {
     if (pesi[i] !== undefined) {
         return pesi[i];
     }
-    const risultato = [];
+    let risultato = [];
     let somma = 0;
     for (let j = 0; j <= i; j++) {
-        const valore = Math.exp(-(i - j) / 1.5);
+        let valore = Math.exp(-(i - j) / 1.5);
         risultato.push(valore);
         somma = somma + valore;
     }
@@ -53,7 +48,7 @@ let parolaScelta = 8;
 
 function mostraAttenzione() {
     scatolaAttenzione.textContent = "";
-    const p = calcolaPesi(parolaScelta);
+    let p = calcolaPesi(parolaScelta);
 
     // il peso piu' grande serve per scegliere l'intensita' del colore
     let massimo = 0;
@@ -64,9 +59,9 @@ function mostraAttenzione() {
     }
 
     for (let j = 0; j < parole.length; j++) {
-        const bottone = document.createElement("button");
+        let bottone = document.createElement("button");
         bottone.type = "button";
-        const piccolo = document.createElement("small");
+        let piccolo = document.createElement("small");
 
         if (j === parolaScelta) {
             bottone.className = "scelto";
@@ -76,7 +71,7 @@ function mostraAttenzione() {
 
         if (j <= parolaScelta) {
             // piu' il peso e' alto, piu' il colore e' intenso (il colore cambia da solo con il tema)
-            const intensita = p[j] / massimo * 85;
+            let intensita = p[j] / massimo * 85;
             bottone.style.backgroundColor = "rgba(var(--principale-rgb), " + (intensita / 100) + ")";
             if (intensita > 45) {
                 bottone.style.color = "var(--testo-principale)";
@@ -107,12 +102,12 @@ function mostraAttenzione() {
 mostraAttenzione();
 
 
-/* ========== 6. TEMPERATURA ========== */
+/* 6. TEMPERATURA */
 
 // [parola, punteggio]
-const candidati = [["Parigi", 6.2], ["una", 3.4], ["Lione", 3.0], ["Roma", 2.4], ["la", 2.2]];
+let candidati = [["Parigi", 6.2], ["una", 3.4], ["Lione", 3.0], ["Roma", 2.4], ["la", 2.2]];
 
-// Trasforma i punteggi in probabilita' (softmax) usando la temperatura scelta
+// Trasforma i punteggi in probabilita' usando la temperatura scelta
 function calcolaProbabilita(valoreScelto) {
     let massimo = candidati[0][1];
     for (let i = 1; i < candidati.length; i++) {
@@ -121,15 +116,15 @@ function calcolaProbabilita(valoreScelto) {
         }
     }
 
-    const valori = [];
+    let valori = [];
     let somma = 0;
     for (let i = 0; i < candidati.length; i++) {
-        const v = Math.exp((candidati[i][1] - massimo) / valoreScelto);
+        let v = Math.exp((candidati[i][1] - massimo) / valoreScelto);
         valori.push(v);
         somma = somma + v;
     }
 
-    const probabilita = [];
+    let probabilita = [];
     for (let i = 0; i < valori.length; i++) {
         probabilita.push(valori[i] / somma);
     }
@@ -137,10 +132,10 @@ function calcolaProbabilita(valoreScelto) {
 }
 
 function mostraTemperatura() {
-    const valoreScelto = parseFloat(cursoreTemperatura.value);
+    let valoreScelto = parseFloat(cursoreTemperatura.value);
     valoreTemperatura.textContent = valoreScelto.toFixed(1);
 
-    const probabilita = calcolaProbabilita(valoreScelto);
+    let probabilita = calcolaProbabilita(valoreScelto);
     barreTemperatura.textContent = "";
     for (let i = 0; i < candidati.length; i++) {
         barreTemperatura.appendChild(creaRiga(candidati[i][0], probabilita[i], false));
@@ -149,18 +144,18 @@ function mostraTemperatura() {
 }
 
 function estraiVenti() {
-    const valoreScelto = parseFloat(cursoreTemperatura.value);
-    const probabilita = calcolaProbabilita(valoreScelto);
+    let valoreScelto = parseFloat(cursoreTemperatura.value);
+    let probabilita = calcolaProbabilita(valoreScelto);
 
     // coppie [parola, probabilita'] per la funzione estrai
-    const opzioni = [];
+    let opzioni = [];
     for (let i = 0; i < candidati.length; i++) {
         opzioni.push([candidati[i][0], probabilita[i]]);
     }
 
     uscitaEstrazione.textContent = "";
     for (let k = 0; k < 20; k++) {
-        const token = document.createElement("code");
+        let token = document.createElement("code");
         token.className = "token";
         token.textContent = estrai(opzioni);
         uscitaEstrazione.appendChild(token);

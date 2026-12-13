@@ -1,23 +1,16 @@
-/* Le basi: tokenizzatore e mappa degli embedding */
+let testoToken = document.getElementById("testoInserito");
+let uscitaToken = document.getElementById("testoSpezzato");
+let numCaratteri = document.getElementById("numCaratteri");
+let numParole = document.getElementById("numParole");
+let numToken = document.getElementById("numToken");
 
-/* ========== ELEMENTI DELLA PAGINA ========== */
-const testoToken = document.getElementById("testoInserito");
-const uscitaToken = document.getElementById("testoSpezzato");
-const numCaratteri = document.getElementById("numCaratteri");
-const numParole = document.getElementById("numParole");
-const numToken = document.getElementById("numToken");
-const mappa = document.getElementById("mappaEmbedding");
-const infoMappa = document.getElementById("infoMappa");
-
-
-/* ========== 2. TOKENIZZATORE DIDATTICO ========== */
-
+/* TOKENIZZATORE */
 function eSpazio(c) {
     return c === " " || c === "\n" || c === "\t";
 }
 
 function eLettera(c) {
-    const lettere = "abcdefghijklmnopqrstuvwxyzàáèéìíòóùú";
+    let lettere = "abcdefghijklmnopqrstuvwxyzàáèéìíòóùú";
     return lettere.indexOf(c.toLowerCase()) >= 0;
 }
 
@@ -28,12 +21,12 @@ function eCifra(c) {
 // Divide il testo in pezzi:
 // parole, numeri e simboli; le parole lunghe vengono tagliate in parti
 function spezza(testo) {
-    const pezzi = [];
+    let pezzi = [];
     let spazio = ""; // diventa " " se prima del pezzo c'era uno spazio
     let i = 0;
 
     while (i < testo.length) {
-        const c = testo[i];
+        let c = testo[i];
 
         if (eSpazio(c)) {
             spazio = " ";
@@ -44,12 +37,12 @@ function spezza(testo) {
             while (fine < testo.length && eLettera(testo[fine])) {
                 fine++;
             }
-            const parola = testo.slice(i, fine);
+            let parola = testo.slice(i, fine);
 
             if (parola.length > 6) {
                 // parola lunga: la taglio in parti di circa 4 lettere
-                const quante = Math.ceil(parola.length / 4);
-                const dimensione = Math.ceil(parola.length / quante);
+                let quante = Math.ceil(parola.length / 4);
+                let dimensione = Math.ceil(parola.length / quante);
                 for (let k = 0; k < parola.length; k += dimensione) {
                     let parte = parola.slice(k, k + dimensione);
                     if (k === 0) {
@@ -105,18 +98,18 @@ function contaParole(testo) {
 }
 
 function mostraToken() {
-    const testo = testoToken.value;
-    const pezzi = spezza(testo);
+    let testo = testoToken.value;
+    let pezzi = spezza(testo);
     uscitaToken.textContent = "";
 
     for (let i = 0; i < pezzi.length; i++) {
-        const pezzo = pezzi[i];
-        const token = document.createElement("code");
+        let pezzo = pezzi[i];
+        let token = document.createElement("code");
         token.className = "token";
 
         if (pezzo.charAt(0) === " ") {
             // lo spazio iniziale si vede come un puntino chiaro
-            const puntino = document.createElement("code");
+            let puntino = document.createElement("code");
             puntino.className = "spazio";
             puntino.textContent = "·";
             token.appendChild(puntino);
@@ -141,7 +134,7 @@ function mostraToken() {
     }
     elencoId = elencoId + " ]";
 
-    const paragrafoId = document.createElement("p");
+    let paragrafoId = document.createElement("p");
     paragrafoId.className = "nota monospazio";
     paragrafoId.textContent = elencoId;
     uscitaToken.appendChild(paragrafoId);
@@ -153,126 +146,3 @@ function mostraToken() {
 
 testoToken.addEventListener("input", mostraToken);
 mostraToken();
-
-
-/* ========== 3. MAPPA DEGLI EMBEDDING ========== */
-
-// [parola, x, y, gruppo]
-const punti = [
-    ["gatto", 110, 80, 0], ["cane", 150, 112, 0], ["leone", 88, 128, 0], ["tigre", 62, 92, 0],
-    ["auto", 470, 66, 1], ["treno", 530, 100, 1], ["aereo", 448, 112, 1], ["bici", 505, 48, 1],
-    ["Roma", 130, 270, 2], ["Parigi", 178, 302, 2], ["Milano", 96, 306, 2], ["Tokyo", 196, 252, 2],
-    ["pane", 440, 262, 3], ["pasta", 492, 292, 3], ["riso", 412, 306, 3], ["pizza", 524, 248, 3]
-];
-
-const coloriGruppi = ["var(--colore1)", "var(--colore2)", "var(--colore3)", "var(--colore4)"];
-const SPAZIO_SVG = "http://www.w3.org/2000/svg";
-
-// Le coordinate dei punti sono pensate per una mappa larga 640 e alta 360.
-// Le trasformo in percentuali, cosi' la mappa si allarga con il riquadro.
-const LARGHEZZA_BASE = 640;
-const ALTEZZA_BASE = 360;
-
-function percentualeX(x) {
-    return (x / LARGHEZZA_BASE * 100) + "%";
-}
-
-function percentualeY(y) {
-    return (y / ALTEZZA_BASE * 100) + "%";
-}
-
-// Trova i 3 punti piu' vicini a quello scelto (restituisce i loro numeri)
-function treVicini(scelto) {
-    // le distanze si calcolano come si vedono sullo schermo
-    let larghezza = mappa.clientWidth;
-    let altezza = mappa.clientHeight;
-    if (larghezza === 0) {
-        larghezza = LARGHEZZA_BASE;
-    }
-    if (altezza === 0) {
-        altezza = ALTEZZA_BASE;
-    }
-
-    const vicini = [];
-    for (let n = 0; n < 3; n++) {
-        let migliore = -1;
-        let distanzaMigliore = 100000;
-        for (let i = 0; i < punti.length; i++) {
-            if (i === scelto || vicini.indexOf(i) >= 0) {
-                continue;
-            }
-            const dx = (punti[i][1] - punti[scelto][1]) * larghezza / LARGHEZZA_BASE;
-            const dy = (punti[i][2] - punti[scelto][2]) * altezza / ALTEZZA_BASE;
-            const distanza = Math.sqrt(dx * dx + dy * dy);
-            if (distanza < distanzaMigliore) {
-                distanzaMigliore = distanza;
-                migliore = i;
-            }
-        }
-        vicini.push(migliore);
-    }
-    return vicini;
-}
-
-// scelto = numero del punto selezionato, oppure -1 se non c'e' nessuno
-function disegnaMappa(scelto, vicini) {
-    mappa.textContent = "";
-
-    // prima le linee verso i vicini
-    for (let i = 0; i < vicini.length; i++) {
-        const linea = document.createElementNS(SPAZIO_SVG, "line");
-        linea.setAttribute("x1", percentualeX(punti[scelto][1]));
-        linea.setAttribute("y1", percentualeY(punti[scelto][2]));
-        linea.setAttribute("x2", percentualeX(punti[vicini[i]][1]));
-        linea.setAttribute("y2", percentualeY(punti[vicini[i]][2]));
-        linea.setAttribute("stroke", "var(--principale)");
-        linea.setAttribute("stroke-width", "2");
-        mappa.appendChild(linea);
-    }
-
-    // poi i punti con la loro scritta
-    for (let i = 0; i < punti.length; i++) {
-        const gruppo = document.createElementNS(SPAZIO_SVG, "g");
-
-        const cerchio = document.createElementNS(SPAZIO_SVG, "circle");
-        cerchio.setAttribute("cx", percentualeX(punti[i][1]));
-        cerchio.setAttribute("cy", percentualeY(punti[i][2]));
-        if (i === scelto) {
-            cerchio.setAttribute("r", "11");
-        } else {
-            cerchio.setAttribute("r", "8");
-        }
-        cerchio.setAttribute("fill", coloriGruppi[punti[i][3]]);
-        cerchio.setAttribute("class", "punto");
-        cerchio.addEventListener("click", function () {
-            scegliPunto(i);
-        });
-
-        const scritta = document.createElementNS(SPAZIO_SVG, "text");
-        scritta.setAttribute("x", percentualeX(punti[i][1]));
-        scritta.setAttribute("y", percentualeY(punti[i][2]));
-        scritta.setAttribute("dy", "-14"); // la scritta sta 14px sopra il punto
-        scritta.setAttribute("text-anchor", "middle");
-        scritta.textContent = punti[i][0];
-
-        gruppo.appendChild(cerchio);
-        gruppo.appendChild(scritta);
-        mappa.appendChild(gruppo);
-    }
-}
-
-function scegliPunto(i) {
-    const vicini = treVicini(i);
-    disegnaMappa(i, vicini);
-
-    let testo = "Vicini a «" + punti[i][0] + "»: ";
-    for (let k = 0; k < vicini.length; k++) {
-        if (k > 0) {
-            testo = testo + ", ";
-        }
-        testo = testo + punti[vicini[k]][0];
-    }
-    infoMappa.textContent = testo + ".";
-}
-
-disegnaMappa(-1, []);
