@@ -1,6 +1,5 @@
 let scatolaGlossario = document.getElementById("elencoGlossario");
 
-
 /* GLOSSARIO */
 let glossario = [
     ["Agente", "Sistema in cui il modello decide i passi, usa strumenti e legge i risultati finché il compito è finito."],

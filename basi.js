@@ -6,16 +6,28 @@ let numToken = document.getElementById("numToken");
 
 /* TOKENIZZATORE */
 function eSpazio(c) {
-    return c === " " || c === "\n" || c === "\t";
+    if (c === " " || c === "\n" || c === "\t") {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 function eLettera(c) {
     let lettere = "abcdefghijklmnopqrstuvwxyzàáèéìíòóùú";
-    return lettere.indexOf(c.toLowerCase()) >= 0;
+    if (lettere.indexOf(c.toLowerCase()) >= 0) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 function eCifra(c) {
-    return "0123456789".indexOf(c) >= 0;
+    if ("0123456789".indexOf(c) >= 0) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 // Divide il testo in pezzi:
@@ -32,38 +44,37 @@ function spezza(testo) {
             spazio = " ";
             i++;
         } else if (eLettera(c)) {
-            // prendo tutte le lettere di fila
-            let fine = i;
-            while (fine < testo.length && eLettera(testo[fine])) {
-                fine++;
+            // costruisco la parola aggiungendo le lettere di fila, una alla volta
+            let parola = "";
+            while (i < testo.length && eLettera(testo[i])) {
+                parola = parola + testo[i];
+                i++;
             }
-            let parola = testo.slice(i, fine);
 
             if (parola.length > 6) {
-                // parola lunga: la taglio in parti di circa 4 lettere
-                let quante = Math.ceil(parola.length / 4);
-                let dimensione = Math.ceil(parola.length / quante);
-                for (let k = 0; k < parola.length; k += dimensione) {
-                    let parte = parola.slice(k, k + dimensione);
-                    if (k === 0) {
-                        parte = spazio + parte;
+                // parola lunga: la taglio in pezzi da 4 lettere (l'ultimo prende quelle che restano)
+                let parte = spazio; // il primo pezzo porta con se' lo spazio, se c'era
+                for (let posizione = 0; posizione < parola.length; posizione++) {
+                    parte = parte + parola[posizione];
+                    // il pezzo e' completo ogni 4 lettere, oppure quando la parola e' finita
+                    if ((posizione + 1) % 4 === 0 || posizione === parola.length - 1) {
+                        pezzi.push(parte);
+                        parte = "";
                     }
-                    pezzi.push(parte);
                 }
             } else {
                 pezzi.push(spazio + parola);
             }
             spazio = "";
-            i = fine;
         } else if (eCifra(c)) {
-            // prendo tutte le cifre di fila
-            let fine = i;
-            while (fine < testo.length && eCifra(testo[fine])) {
-                fine++;
+            // costruisco il numero aggiungendo le cifre di fila, una alla volta
+            let numero = "";
+            while (i < testo.length && eCifra(testo[i])) {
+                numero = numero + testo[i];
+                i++;
             }
-            pezzi.push(spazio + testo.slice(i, fine));
+            pezzi.push(spazio + numero);
             spazio = "";
-            i = fine;
         } else {
             // un simbolo (punto, virgola, virgolette...) e' un pezzo da solo
             pezzi.push(spazio + c);
@@ -74,13 +85,17 @@ function spezza(testo) {
     return pezzi;
 }
 
-// Numero inventato (sempre uguale per lo stesso pezzo), tra 1000 e 49999
+// Il "vocabolario": l'elenco dei pezzi gia' incontrati.
+let vocabolario = [];
+// L'ID di un pezzo è il suo posto nell'elenco e si parte da 1000
 function idFinto(pezzo) {
-    let numero = 0;
-    for (let i = 0; i < pezzo.length; i++) {
-        numero = (numero * 31 + pezzo.charCodeAt(i)) % 49000;
+    let posto = vocabolario.indexOf(pezzo);
+    if (posto === -1) {
+        // pezzo nuovo: lo aggiungo in fondo all'elenco
+        vocabolario.push(pezzo);
+        posto = vocabolario.length - 1;
     }
-    return numero + 1000;
+    return 1000 + posto;
 }
 
 function contaParole(testo) {
@@ -113,7 +128,12 @@ function mostraToken() {
             puntino.className = "spazio";
             puntino.textContent = "·";
             token.appendChild(puntino);
-            token.appendChild(document.createTextNode(pezzo.slice(1)));
+            // il resto del pezzo: tutti i caratteri tranne il primo (lo spazio)
+            let resto = "";
+            for (let posizione = 1; posizione < pezzo.length; posizione++) {
+                resto += pezzo[posizione];
+            }
+            token.appendChild(document.createTextNode(resto));
         } else {
             token.textContent = pezzo;
         }
@@ -125,14 +145,14 @@ function mostraToken() {
     let elencoId = "[ ";
     for (let i = 0; i < pezzi.length && i < 24; i++) {
         if (i > 0) {
-            elencoId = elencoId + ", ";
+            elencoId += ", ";
         }
-        elencoId = elencoId + idFinto(pezzi[i]);
+        elencoId += idFinto(pezzi[i]);
     }
     if (pezzi.length > 24) {
-        elencoId = elencoId + ", …";
+        elencoId += ", …";
     }
-    elencoId = elencoId + " ]";
+    elencoId += " ]";
 
     let paragrafoId = document.createElement("p");
     paragrafoId.className = "nota monospazio";
