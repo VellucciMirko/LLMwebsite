@@ -7,7 +7,6 @@
     --grigio: #51625F;
     --linea: #D2DBD8;
     --principale: #0B6B63;
-    --principale-rgb: 11, 107, 99; /* stesso colore di --principale, in numeri (serve al JS per la trasparenza) */
     --testo-principale: #FFFFFF;
     --principale-chiaro: #D5EAE6;
     --arancio: #A8481A;
@@ -27,7 +26,6 @@
         --grigio: #9BAEAA;
         --linea: #2A3A37;
         --principale: #4FC3B5;
-        --principale-rgb: 79, 195, 181;
         --testo-principale: #06201D;
         --principale-chiaro: #17352F;
         --arancio: #E59362;
@@ -73,9 +71,9 @@ a {
 }
 
 /* tutti i testi con il carattere "a macchina" */
-.etichetta, .monospazio, .token, .nome, .percentuale,
+.etichetta, .monospazio, .token, .token code, .nome, .percentuale,
 .passo b, .statistiche, .insieme, th, .glossario dt,
-.attenzione button, svg text, .codice, .codice code {
+.codice, .codice code {
     font-family: 'IBM Plex Mono', monospace;
 }
 
@@ -207,11 +205,6 @@ h2 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 30px;
-}
-
-/* la mappa degli embedding occupa tutta la larghezza: qui le colonne vanno una sotto l'altra */
-#embedding .colonne {
-    grid-template-columns: repeat(1, 100%);
 }
 
 .elenco {
@@ -461,61 +454,6 @@ textarea {
     text-align: center;
     background-color: var(--principale-chiaro);
     border-radius: 5px;
-}
-
-/* ---------- ATTENZIONE ---------- */
-.attenzione {
-    display: grid;
-    grid-template-columns: repeat(5, 80px);
-    gap: 6px;
-    margin-top: 12px;
-}
-
-.attenzione button {
-    padding: 6px 8px 4px 8px;
-    font-size: 14px;
-    color: var(--testo);
-    text-align: center;
-    background-color: var(--pannello);
-    border: 1px solid var(--linea);
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.attenzione small {
-    display: block;
-    font-size: 11px;
-}
-
-.attenzione .scelto {
-    border: 2px solid var(--principale);
-}
-
-.attenzione .nascosto {
-    opacity: 0.35;
-}
-
-/* ---------- MAPPA DEGLI EMBEDDING ---------- */
-#mappaEmbedding {
-    display: block;
-    width: 100%;
-    height: 360px;
-}
-
-svg text {
-    font-size: 12px;
-    fill: var(--testo);
-}
-
-.punto {
-    stroke: var(--grigio);
-    stroke-width: 1;
-    cursor: pointer;
-}
-
-.punto:hover {
-    stroke: var(--principale);
-    stroke-width: 2;
 }
 
 /* ---------- CODICE ---------- */

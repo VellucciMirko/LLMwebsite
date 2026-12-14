@@ -47,7 +47,7 @@ function spezza(testo) {
             // costruisco la parola aggiungendo le lettere di fila, una alla volta
             let parola = "";
             while (i < testo.length && eLettera(testo[i])) {
-                parola = parola + testo[i];
+                parola += testo[i];
                 i++;
             }
 
@@ -55,7 +55,7 @@ function spezza(testo) {
                 // parola lunga: la taglio in pezzi da 4 lettere (l'ultimo prende quelle che restano)
                 let parte = spazio; // il primo pezzo porta con se' lo spazio, se c'era
                 for (let posizione = 0; posizione < parola.length; posizione++) {
-                    parte = parte + parola[posizione];
+                    parte += parola[posizione];
                     // il pezzo e' completo ogni 4 lettere, oppure quando la parola e' finita
                     if ((posizione + 1) % 4 === 0 || posizione === parola.length - 1) {
                         pezzi.push(parte);
@@ -70,7 +70,7 @@ function spezza(testo) {
             // costruisco il numero aggiungendo le cifre di fila, una alla volta
             let numero = "";
             while (i < testo.length && eCifra(testo[i])) {
-                numero = numero + testo[i];
+                numero += testo[i];
                 i++;
             }
             pezzi.push(spazio + numero);
@@ -86,8 +86,9 @@ function spezza(testo) {
 }
 
 // Il "vocabolario": l'elenco dei pezzi gia' incontrati.
+// L'ID di un pezzo e' il suo posto nell'elenco (si parte da 1000).
 let vocabolario = [];
-// L'ID di un pezzo è il suo posto nell'elenco e si parte da 1000
+
 function idFinto(pezzo) {
     let posto = vocabolario.indexOf(pezzo);
     if (posto === -1) {
@@ -123,21 +124,24 @@ function mostraToken() {
         token.className = "token";
 
         if (pezzo.charAt(0) === " ") {
-            // lo spazio iniziale si vede come un puntino chiaro
-            let puntino = document.createElement("code");
-            puntino.className = "spazio";
-            puntino.textContent = "·";
-            token.appendChild(puntino);
-            // il resto del pezzo: tutti i caratteri tranne il primo (lo spazio)
+            // il testo del token, senza lo spazio iniziale
             let resto = "";
             for (let posizione = 1; posizione < pezzo.length; posizione++) {
                 resto += pezzo[posizione];
             }
-            token.appendChild(document.createTextNode(resto));
+            let parteTesto = document.createElement("code");
+            parteTesto.textContent = resto;
+
+            // lo spazio iniziale si vede come un puntino chiaro, prima del testo
+            let puntino = document.createElement("code");
+            puntino.className = "spazio";
+            puntino.textContent = "·";
+
+            token.appendChild(puntino);
+            token.appendChild(parteTesto);
         } else {
             token.textContent = pezzo;
         }
-        token.title = "ID d'esempio: " + idFinto(pezzo);
         uscitaToken.appendChild(token);
     }
 

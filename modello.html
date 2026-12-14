@@ -66,21 +66,11 @@
       <div class="passo"><b>Uscita</b>Punteggi (logit) su ogni token del vocabolario</div><div class="freccia">→</div>
       <div class="passo"><b>Scelta</b>Prossimo token</div>
     </div>
-    <div class="colonne">
-      <div>
-        <h3 class="sottotitolo primo">Attenzione</h3>
-        <p>Dentro ogni blocco, ogni token guarda gli altri token e decide quanto ciascuno conta per interpretarlo. Il risultato è una media pesata: un token con peso alto contribuisce molto alla nuova rappresentazione. Un modello ha molte «teste» di attenzione in parallelo, ciascuna libera di specializzarsi su relazioni diverse (accordo grammaticale, riferimenti, vicinanza).</p>
-        <p>Nei modelli generativi c'è una <b>maschera causale</b>: ogni token può guardare solo se stesso e quelli precedenti, mai quelli successivi. È ciò che permette di generare testo un token alla volta.</p>
-        <h3 class="sottotitolo">Rete feed-forward</h3>
-        <p>Dopo l'attenzione, ogni token passa da una piccola rete neurale che lo elabora da solo. Qui si trova gran parte dei parametri del modello.</p>
-      </div>
-      <div class="riquadro">
-        <h3>Chi guarda chi?</h3>
-        <p class="nota">Clicca un token. I pesi sono illustrativi, non estratti da un modello reale. Il token cerca nella frase quello che gli serve: provare «era» e «caldo».</p>
-        <div class="attenzione" id="fraseAttenzione"></div>
-        <p class="nota" id="infoAttenzione"></p>
-      </div>
-    </div>
+    <h3 class="sottotitolo">Attenzione</h3>
+    <p>Dentro ogni blocco, ogni token guarda gli altri token e decide quanto ciascuno conta per interpretarlo. Il risultato è una media pesata: un token con peso alto contribuisce molto alla nuova rappresentazione. Un modello ha molte «teste» di attenzione in parallelo, ciascuna libera di specializzarsi su relazioni diverse (accordo grammaticale, riferimenti, vicinanza).</p>
+    <p>Nei modelli generativi c'è una <b>maschera causale</b>: ogni token può guardare solo se stesso e quelli precedenti, mai quelli successivi. È ciò che permette di generare testo un token alla volta.</p>
+    <h3 class="sottotitolo">Rete feed-forward</h3>
+    <p>Dopo l'attenzione, ogni token passa da una piccola rete neurale che lo elabora da solo. Qui si trova gran parte dei parametri del modello.</p>
   </section>
 
   <!-- 05 -->

@@ -1,113 +1,19 @@
-let scatolaAttenzione = document.getElementById("fraseAttenzione");
-let infoAttenzione = document.getElementById("infoAttenzione");
+/* Dentro il modello: temperatura */
+
+/* ========== ELEMENTI DELLA PAGINA ========== */
 let cursoreTemperatura = document.getElementById("temperatura");
 let valoreTemperatura = document.getElementById("valoreTemperatura");
 let barreTemperatura = document.getElementById("barreTemperatura");
 let bottoneEstrai = document.getElementById("pulsanteEstrai");
 let uscitaEstrazione = document.getElementById("risultatoEstrazione");
 
-/* 4. ATTENZIONE */
-let parole = ["Il", "gatto", "non", "ha", "bevuto", "il", "latte", "perché", "era", "troppo", "caldo"];
 
-// Pesi inventati per alcune parole (la chiave e' il numero della parola)
-let pesi = {
-    1: [0.4, 0.6],
-    4: [0.05, 0.38, 0.2, 0.17, 0.2],
-    6: [0.03, 0.1, 0.05, 0.07, 0.3, 0.25, 0.2],
-    8: [0.02, 0.13, 0.02, 0.02, 0.07, 0.03, 0.46, 0.09, 0.16],
-    10: [0.01, 0.05, 0.01, 0.01, 0.04, 0.01, 0.38, 0.04, 0.17, 0.2, 0.08]
-};
-
-let spiegazioni = {
-    8: "«era» punta soprattutto su «latte»: è il latte a essere caldo, non il gatto. È il tipo di collegamento che l'attenzione rende possibile.",
-    10: "«caldo» si lega a «latte» e a «era», che insieme dicono che cosa è caldo.",
-    4: "«bevuto» guarda «gatto» (chi beve) e se stesso.",
-    6: "«latte» si appoggia al verbo «bevuto» e all'articolo «il».",
-    1: "Il secondo token vede solo «Il» e se stesso."
-};
-
-// Pesi della parola numero i. Per le altre parole: piu' una parola e' vicina, piu' pesa.
-function calcolaPesi(i) {
-    if (pesi[i] !== undefined) {
-        return pesi[i];
-    }
-    let risultato = [];
-    let somma = 0;
-    for (let j = 0; j <= i; j++) {
-        let valore = Math.exp(-(i - j) / 1.5);
-        risultato.push(valore);
-        somma = somma + valore;
-    }
-    for (let j = 0; j < risultato.length; j++) {
-        risultato[j] = risultato[j] / somma;
-    }
-    return risultato;
-}
-
-let parolaScelta = 8;
-
-function mostraAttenzione() {
-    scatolaAttenzione.textContent = "";
-    let p = calcolaPesi(parolaScelta);
-
-    // il peso piu' grande serve per scegliere l'intensita' del colore
-    let massimo = 0;
-    for (let j = 0; j < p.length; j++) {
-        if (p[j] > massimo) {
-            massimo = p[j];
-        }
-    }
-
-    for (let j = 0; j < parole.length; j++) {
-        let bottone = document.createElement("button");
-        bottone.type = "button";
-        let piccolo = document.createElement("small");
-
-        if (j === parolaScelta) {
-            bottone.className = "scelto";
-        } else if (j > parolaScelta) {
-            bottone.className = "nascosto";
-        }
-
-        if (j <= parolaScelta) {
-            // piu' il peso e' alto, piu' il colore e' intenso (il colore cambia da solo con il tema)
-            let intensita = p[j] / massimo * 85;
-            bottone.style.backgroundColor = "rgba(var(--principale-rgb), " + (intensita / 100) + ")";
-            if (intensita > 45) {
-                bottone.style.color = "var(--testo-principale)";
-            } else {
-                bottone.style.color = "var(--testo)";
-            }
-            piccolo.textContent = Math.round(p[j] * 100) + "%";
-        } else {
-            piccolo.textContent = "nascosto";
-        }
-
-        bottone.appendChild(document.createTextNode(parole[j]));
-        bottone.appendChild(piccolo);
-        bottone.addEventListener("click", function () {
-            parolaScelta = j;
-            mostraAttenzione();
-        });
-        scatolaAttenzione.appendChild(bottone);
-    }
-
-    let spiegazione = spiegazioni[parolaScelta];
-    if (spiegazione === undefined) {
-        spiegazione = "Senza una relazione marcata, i pesi si concentrano sui token vicini.";
-    }
-    infoAttenzione.textContent = spiegazione + " I token a destra restano nascosti per la maschera causale.";
-}
-
-mostraAttenzione();
-
-
-/* 6. TEMPERATURA */
+/* ========== 6. TEMPERATURA ========== */
 
 // [parola, punteggio]
 let candidati = [["Parigi", 6.2], ["una", 3.4], ["Lione", 3.0], ["Roma", 2.4], ["la", 2.2]];
 
-// Trasforma i punteggi in probabilita' usando la temperatura scelta
+// Trasforma i punteggi in probabilita' (softmax) usando la temperatura scelta
 function calcolaProbabilita(valoreScelto) {
     let massimo = candidati[0][1];
     for (let i = 1; i < candidati.length; i++) {
@@ -116,10 +22,12 @@ function calcolaProbabilita(valoreScelto) {
         }
     }
 
+    let numeroE = 2.718; // numero di Nepero (e), circa 2.718
     let valori = [];
     let somma = 0;
     for (let i = 0; i < candidati.length; i++) {
-        let v = Math.exp((candidati[i][1] - massimo) / valoreScelto);
+        // e elevato a (punteggio - massimo) / temperatura
+        let v = numeroE ** ((candidati[i][1] - massimo) / valoreScelto);
         valori.push(v);
         somma = somma + v;
     }
