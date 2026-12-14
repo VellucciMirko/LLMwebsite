@@ -43,6 +43,14 @@
         <a href="limiti.html#glossario">11 - Glossario</a>
       </div>
     </div>
+    <div class="macro">
+      <a class="titolo-macro" href="etica.html">Etica</a>
+      <div class="tendina">
+        <a href="etica.html#rischi">Rischi per le persone</a>
+        <a href="etica.html#responsabilita">Chi è responsabile</a>
+        <a href="etica.html#consapevolezza">Cosa puoi fare tu</a>
+      </div>
+    </div>
   </div>
 </nav>
 <div class="contenitore">
@@ -61,6 +69,70 @@
       </div>
     </div>
   </header>
+
+  <!-- STORIA -->
+  <section class="sezione" id="storia">
+    <div class="etichetta">Un po' di storia</div>
+    <h2>Da ELIZA a ChatGPT</h2>
+    <p>Gli LLM non sono comparsi dal nulla: sono il risultato di più di settant'anni di idee, quasi tutte nate per un motivo semplice, far capire il linguaggio a una macchina. Ecco le tappe principali. I punti arancioni segnano le vere svolte.</p>
+    <ol class="storia">
+      <li>
+        <p class="anno">1950</p>
+        <h3>Il test di Turing</h3>
+        <p>Alan Turing pubblica l'articolo <i>Computing Machinery and Intelligence</i>, che si apre con la domanda «Le macchine possono pensare?». Per evitare una definizione difficile di «pensiero», propone un gioco: un giudice conversa per iscritto con una persona e con una macchina, e se non riesce a distinguerle la macchina ha superato la prova. Da allora il linguaggio diventa uno dei banchi di prova principali dell'intelligenza artificiale.</p>
+      </li>
+      <li>
+        <p class="anno">1966</p>
+        <h3>ELIZA</h3>
+        <p>Joseph Weizenbaum, al MIT, scrive ELIZA, un programma che imita uno psicoterapeuta. Riconosce alcune parole chiave nella frase dell'utente e la riformula sotto forma di domanda. Non capisce niente, segue solo regole scritte a mano, eppure molte persone si convincono di parlare con qualcuno che le ascolta. Lo stesso Weizenbaum se ne preoccupò e negli anni successivi si interrogò sui rischi di attribuire comprensione alle macchine.</p>
+      </li>
+      <li>
+        <p class="anno">Dagli anni '80</p>
+        <h3>I modelli statistici</h3>
+        <p>Invece di scrivere regole a mano, si comincia a contare le parole in grandi raccolte di testi. Gli <b>n-grammi</b> stimano la probabilità del token successivo guardando solo le ultime parole: è la stessa idea del modello in miniatura qui sopra, ma con probabilità ricavate dai dati e non scritte da una persona. Questi modelli alimentano il riconoscimento vocale e la traduzione automatica statistica, ma hanno un limite forte: ricordano pochissimo contesto e faticano con sequenze di parole mai viste.</p>
+      </li>
+      <li>
+        <p class="anno">2013</p>
+        <h3>word2vec</h3>
+        <p>Un gruppo di ricercatori di Google, guidato da Tomas Mikolov, pubblica word2vec, un metodo che impara a rappresentare ogni parola come un vettore di numeri a partire dai contesti in cui compare. Parole dal significato simile finiscono vicine nello spazio e alcune relazioni diventano operazioni: l'esempio più citato è che «re» - «uomo» + «donna» si avvicina a «regina». È l'origine degli <a href="basi.html#embedding">embedding</a> usati oggi.</p>
+      </li>
+      <li>
+        <p class="anno">2014 - 2016</p>
+        <h3>Reti ricorrenti e attenzione</h3>
+        <p>Le reti ricorrenti, come le LSTM (del 1997), leggono il testo una parola alla volta mantenendo una memoria interna, e dal 2014 danno buoni risultati nella traduzione automatica. Hanno però due difetti: devono procedere in ordine, quindi sono lente da addestrare, e tendono a dimenticare l'inizio dei testi lunghi. Nel 2014 compare il <b>meccanismo di attenzione</b>, che permette al modello di «guardare indietro» alle parole davvero rilevanti invece di comprimere tutto in un'unica memoria.</p>
+      </li>
+      <li class="svolta">
+        <p class="anno">2017</p>
+        <h3>Il Transformer</h3>
+        <p>Un gruppo di ricercatori di Google pubblica <i>Attention Is All You Need</i> e presenta il Transformer, un'architettura costruita quasi solo sull'attenzione. Invece di leggere parola per parola, elabora tutta la sequenza in parallelo e mette in relazione ogni token con tutti gli altri. Questo la rende molto più veloce da addestrare sulle GPU e capace di crescere con enormi quantità di dati e di parametri. Quasi tutti gli LLM di oggi ne derivano, come spiegato in <a href="modello.html#transformer">Transformer e attenzione</a>.</p>
+      </li>
+      <li>
+        <p class="anno">2018</p>
+        <h3>GPT e BERT</h3>
+        <p>OpenAI presenta GPT, un Transformer addestrato a prevedere il token successivo su molto testo e poi adattato a compiti specifici con poco addestramento in più. Nello stesso anno Google presenta BERT, che guarda il contesto da entrambi i lati di una parola ed è pensato soprattutto per capire il testo (classificazione, ricerca, risposte a domande) più che per generarlo. Le due strade convivono per qualche anno, poi i modelli generativi diventano i più diffusi.</p>
+      </li>
+      <li>
+        <p class="anno">2019 - 2020</p>
+        <h3>GPT-2 e GPT-3</h3>
+        <p>OpenAI passa da GPT-2 (2019, 1,5 miliardi di parametri) a GPT-3 (2020, 175 miliardi). Con la scala emerge una capacità nuova: bastano poche istruzioni o pochi esempi scritti nel prompt perché il modello svolga compiti mai visti, senza modificarne i parametri. Nel 2020 gli studi sulle leggi di scala mostrano che l'errore cala in modo regolare al crescere di parametri, dati e calcolo, e questo spinge a costruire modelli sempre più grandi. Ne parliamo in <a href="limiti.html#scala">Scala e tendenze</a>.</p>
+      </li>
+      <li class="svolta">
+        <p class="anno">2022</p>
+        <h3>ChatGPT</h3>
+        <p>I modelli addestrati solo a prevedere il testo sono potenti ma seguono male le istruzioni. Nel 2022 OpenAI pubblica InstructGPT, affinato con il giudizio di valutatori umani (<a href="modello.html#addestramento">RLHF</a>), e il 30 novembre apre al pubblico ChatGPT, basato su un modello della famiglia GPT-3.5. In pochi mesi gli LLM escono dai laboratori e arrivano a milioni di persone, con un'interfaccia semplicissima: una chat.</p>
+      </li>
+      <li>
+        <p class="anno">2023</p>
+        <h3>L'esplosione dei modelli</h3>
+        <p>Escono GPT-4, che accetta anche immagini in ingresso, e molti altri modelli: Claude di Anthropic, Gemini di Google, quelli di Mistral. A febbraio Meta presenta LLaMA, destinato ai ricercatori, e a luglio Llama 2, utilizzabile anche a scopo commerciale: parte così l'ecosistema dei modelli a pesi aperti, che chiunque può eseguire e adattare. Da qui in poi la scelta tra modelli chiusi, usati tramite servizio, e modelli aperti diventa una questione centrale di costi, privacy e controllo.</p>
+      </li>
+      <li>
+        <p class="anno">Dal 2024</p>
+        <h3>Ragionamento e agenti</h3>
+        <p>I modelli imparano a ragionare più a lungo prima di rispondere: generano una catena di passaggi intermedi e spendono più calcolo al momento dell'uso, con buoni risultati su matematica e codice. Cresce anche l'uso di strumenti: i modelli cercano documenti, eseguono codice e portano a termine compiti a più passi come veri e propri agenti. Alla fine del 2024 Anthropic propone il <a href="strumenti.html#mcp">protocollo MCP</a>, uno standard per collegare i modelli a programmi e dati esterni.</p>
+      </li>
+    </ol>
+  </section>
 </div>
 <footer>
   <p>&copy; El Ati Nizar - Vellucci Mirko</p>

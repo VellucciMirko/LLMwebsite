@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etica degli LLM - Anatomia di un LLM</title>
+    <meta name="description" content="Rischi, responsabilità e buone pratiche nell'uso dei modelli linguistici: cosa può andare storto e cosa puoi fare tu.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="menu">
+  <a class="marchio" href="index.html">Anatomia di un LLM</a>
+  <div class="argomenti">
+    <div class="macro">
+      <a class="titolo-macro" href="basi.html">Le basi</a>
+      <div class="tendina">
+        <a href="basi.html#cosa">01 - Cos'è un LLM</a>
+        <a href="basi.html#token">02 - Token</a>
+        <a href="basi.html#embedding">03 - Embedding</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro" href="modello.html">Dentro il modello</a>
+      <div class="tendina">
+        <a href="modello.html#transformer">04 - Transformer e attenzione</a>
+        <a href="modello.html#addestramento">05 - Addestramento</a>
+        <a href="modello.html#generazione">06 - Generazione e temperatura</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro" href="strumenti.html">Strumenti</a>
+      <div class="tendina">
+        <a href="strumenti.html#contesto">07 - Contesto, RAG e agenti</a>
+        <a href="strumenti.html#mcp">08 - Il protocollo MCP</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro" href="limiti.html">Limiti e riferimenti</a>
+      <div class="tendina">
+        <a href="limiti.html#limiti">09 - Limiti</a>
+        <a href="limiti.html#scala">10 - Scala e tendenze</a>
+        <a href="limiti.html#glossario">11 - Glossario</a>
+      </div>
+    </div>
+    <div class="macro">
+      <a class="titolo-macro attivo" href="etica.html">Etica</a>
+      <div class="tendina">
+        <a href="etica.html#rischi">Rischi per le persone</a>
+        <a href="etica.html#responsabilita">Chi è responsabile</a>
+        <a href="etica.html#consapevolezza">Cosa puoi fare tu</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="contenitore">
+  <header class="intro">
+    <h1>Etica degli LLM</h1>
+    <p class="introduzione">Un modello linguistico non ha intenzioni né desideri: calcola il <strong>token successivo</strong>. Eppure è già abbastanza potente da cambiare scuola, lavoro e informazione. Qui separiamo i rischi reali da quelli ancora discussi, vediamo chi è responsabile di cosa e finiamo con ciò che puoi fare tu.</p>
+  </header>
+
+  <!-- RISCHI -->
+  <section class="sezione" id="rischi">
+    <div class="etichetta">Etica - Cosa può andare storto</div>
+    <h2>Può diventare pericoloso?</h2>
+    <p>Dipende da cosa intendiamo per «pericoloso». Oggi la risposta più onesta è che il pericolo non è una macchina che si ribella, ma ciò che le <b>persone</b> fanno con questi strumenti: li usano per ingannare, si fidano troppo, affidano loro decisioni che toccano altri. Su questo c'è ampio accordo. Ecco i rischi principali.</p>
+    <table>
+      <thead><tr><th>Rischio</th><th>Cosa succede</th><th>Perché ti riguarda</th></tr></thead>
+      <tbody>
+        <tr><td><b>Disinformazione e deepfake</b></td><td>Testi, immagini e voci false ma credibili si producono in pochi secondi e a costo quasi nullo.</td><td>Puoi essere ingannato, o diventare tu un diffusore se condividi senza controllare.</td></tr>
+        <tr><td><b>Bias e discriminazione</b></td><td>Il modello riproduce i pregiudizi presenti nei dati. Se viene usato per selezionare, valutare o giudicare persone, può penalizzarle.</td><td>Le conseguenze di una decisione sbagliata le subiscono persone vere, spesso senza saperlo.</td></tr>
+        <tr><td><b>Privacy</b></td><td>Quello che scrivi nel prompt viene trattato dal servizio, e i modelli possono riprodurre dati personali visti in addestramento.</td><td>Dati tuoi, ma anche di amici e familiari, possono finire dove non vuoi.</td></tr>
+        <tr><td><b>Diritto d'autore e lavoro</b></td><td>Molti modelli sono addestrati su opere di autori e artisti senza compenso, e sono in corso cause legali. L'automazione sta cambiando alcuni mestieri, come traduzione, grafica e programmazione.</td><td>Si discute chi debba essere pagato per ciò che i modelli hanno imparato, e quali lavori cambieranno.</td></tr>
+        <tr><td><b>Uso malevolo</b></td><td>Truffe e phishing più convincenti, messaggi d'odio e molestie prodotti in serie.</td><td>I bersagli sono persone comuni, non solo aziende o personaggi pubblici.</td></tr>
+        <tr><td><b>Eccessiva fiducia e dipendenza</b></td><td>Risposte sicure di sé ma sbagliate vengono credute. Chi delega sempre il lavoro mentale al modello impara meno.</td><td>Studio, salute e soldi sono i campi in cui un errore costa di più.</td></tr>
+        <tr><td><b>Impatto ambientale</b></td><td>Addestrare e far funzionare i modelli richiede molta energia, e acqua per raffreddare i data center.</td><td>Ogni richiesta ha un costo piccolo, ma moltiplicato per milioni di utenti.</td></tr>
+        <tr><td><b>Concentrazione di potere</b></td><td>Addestrare un modello di punta costa moltissimo, quindi pochi soggetti decidono come funzionano.</td><td>Regole, valori e limiti dei modelli sono scelti da pochi e usati da molti.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sottotitolo">Il rischio di cui si discute ancora</h3>
+    <div class="avviso">
+      <p>Alcuni ricercatori ritengono che modelli sempre più capaci, usati come agenti autonomi, possano un giorno sfuggire al controllo umano o essere impiegati per danni gravi, per esempio attacchi informatici o aiuto nella creazione di armi. Altri pensano che sia uno scenario lontano, che distrae dai danni che esistono già oggi. Gli esperti non sono d'accordo: quindi non è onesto dire che sia certo, né che sia impossibile. Per questo molte aziende testano i modelli su questi casi prima di rilasciarli, e si discute di regole.</p>
+    </div>
+  </section>
+
+  <!-- RESPONSABILITA -->
+  <section class="sezione" id="responsabilita">
+    <div class="etichetta">Etica - Chi decide e chi risponde</div>
+    <h2>Chi è responsabile</h2>
+    <p>Un modello non può essere responsabile, perché non ha intenzioni e non può rispondere delle sue azioni. La responsabilità resta alle persone, su tre livelli.</p>
+    <div class="colonne">
+      <div>
+        <h3 class="sottotitolo primo">Chi sviluppa i modelli</h3>
+        <p>Le aziende scelgono i dati, l'addestramento e le regole. Cercano di far comportare il modello secondo valori umani (<b>allineamento</b>, in parte tramite il feedback umano visto in <a href="modello.html#addestramento">Addestramento</a>), lo mettono alla prova prima del rilascio e dovrebbero essere trasparenti su dati e limiti. Ma l'allineamento non è una garanzia: i modelli sbagliano ancora e le protezioni a volte si aggirano.</p>
+      </div>
+      <div>
+        <h3 class="sottotitolo primo">Chi scrive le leggi</h3>
+        <p>In Europa l'<b>AI Act</b>, in vigore dal 2024 e applicato per fasi, classifica i sistemi in base al rischio, vieta alcuni usi e impone obblighi di trasparenza. Le regole cambiano da paese a paese e sono ancora in evoluzione: è un campo in cui conviene tenersi aggiornati.</p>
+      </div>
+    </div>
+    <h3 class="sottotitolo">Chi lo usa</h3>
+    <p>Qui entri in gioco tu. Se pubblichi un testo scritto da un modello, la responsabilità di ciò che dice è tua. Se un modello ti suggerisce di fare una cosa e la fai, l'hai fatta tu. «L'ha detto l'IA» non è una giustificazione, a scuola come al lavoro.</p>
+  </section>
+
+  <!-- CONSAPEVOLEZZA -->
+  <section class="sezione" id="consapevolezza">
+    <div class="etichetta">Etica - Consapevolezza</div>
+    <h2>Cosa puoi fare tu</h2>
+    <p>Nessuna legge può controllare ogni conversazione che hai con un modello: molto dipende da come lo usi tu. Non serve rinunciarci, serve usarlo da persona che ragiona. Sei regole semplici.</p>
+    <div class="colonne">
+      <div>
+        <h3 class="sottotitolo primo">1. Controlla prima di credere</h3>
+        <p>Cifre, citazioni, date e fonti vanno verificate su fonti affidabili, soprattutto prima di condividerle. Un testo scritto bene non è per forza un testo vero.</p>
+        <h3 class="sottotitolo">2. Proteggi i dati</h3>
+        <p>Non inserire password, dati sanitari o documenti riservati. Non inserire nemmeno foto, nomi o notizie di compagni e amici senza il loro permesso: i dati sono anche loro.</p>
+        <h3 class="sottotitolo">3. Dì quando l'hai usato</h3>
+        <p>A scuola e al lavoro, indica quando e come ti ha aiutato. Presentare come tuo ciò che ha scritto il modello è un inganno, e ti toglie anche l'occasione di imparare. Prova prima da solo e usalo per capire, chiedendogli di spiegarti più che di fare al posto tuo.</p>
+      </div>
+      <div>
+        <h3 class="sottotitolo primo">4. Non fargli decidere sulle persone</h3>
+        <p>Voti, selezioni, giudizi e sanzioni devono restare a una persona che può spiegare la scelta e risponderne. Il modello può aiutare a pensare, non a decidere.</p>
+        <h3 class="sottotitolo">5. Diffida di chi ti dà sempre ragione</h3>
+        <p>I modelli tendono ad assecondare chi scrive. Chiedi anche i controargomenti. Per salute, soldi, questioni legali o momenti difficili, parla con un professionista o con una persona di cui ti fidi: un chatbot non ti conosce e non risponde delle sue parole.</p>
+        <h3 class="sottotitolo">6. Non usarlo contro qualcuno</h3>
+        <p>Imitare la voce o la faccia di una persona, fare «scherzi» con immagini false, molestare: farlo con un modello è facile, ma il danno a chi lo subisce è reale e in alcuni casi può costituire reato.</p>
+      </div>
+    </div>
+    <div class="riquadro distanziato">
+      <h3>Una domanda da farti ogni volta</h3>
+      <p>Se questa risposta fosse sbagliata, chi ne pagherebbe le conseguenze? Se la risposta è «io» o «un'altra persona», controlla. Più è alta la posta in gioco, più il controllo deve essere accurato.</p>
+    </div>
+    <h3 class="sottotitolo">Per concludere</h3>
+    <p>Gli LLM non sono né buoni né cattivi, né salvatori né minacce: sono strumenti che amplificano ciò che ci facciamo. Se li usi per capire, controlli ciò che ti dicono e rispetti le persone coinvolte, diventano molto utili. Se li usi per non pensare, per ingannare o per decidere al posto tuo, il problema non è più la tecnologia, ma l'uso che ne fai.</p>
+  </section>
+</div>
+<footer>
+  <p>&copy; El Ati Nizar - Vellucci Mirko</p>
+</footer>
+</body>
+</html>

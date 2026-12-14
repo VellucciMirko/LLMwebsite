@@ -38,6 +38,7 @@
 }
 
 body {
+    padding-top: 57px; /* lascia lo spazio della navbar fissa, che non occupa posto nella pagina */
     font-family: 'IBM Plex Sans', Arial;
     font-size: 16px;
     line-height: 1.6;
@@ -95,6 +96,11 @@ h1 {
 /* MENU IN ALTO */
 /* a sinistra il titolo, a destra i macroargomenti: passando sopra si apre la tendina */
 .menu {
+    position: fixed; /* resta sempre nella stessa posizione della finestra, anche scorrendo la pagina */
+    top: 0; /* attaccata al bordo superiore */
+    left: 0; /* da bordo sinistro... */
+    right: 0; /* ...a bordo destro: occupa tutta la larghezza */
+    z-index: 20; /* piu' il numero e' alto, piu' sta sopra agli altri: qui il menu sta sopra al contenuto */
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -105,7 +111,7 @@ h1 {
 }
 
 .marchio {
-    padding: 16px 0;
+    padding: 10px 0;
     font-family: 'Bricolage Grotesque', Arial;
     font-size: 22px;
     font-weight: bold;
@@ -124,7 +130,7 @@ h1 {
 
 .titolo-macro {
     display: block;
-    padding: 20px 14px;
+    padding: 15px 14px;
     font-size: 15px;
     text-decoration: none;
     color: var(--testo);
@@ -573,8 +579,67 @@ footer p {
     margin-bottom: 0;
 }
 
+/* STORIA (linea del tempo) */
+/* linea verticale a sinistra; ogni voce ha un pallino posizionato sulla linea */
+.storia {
+    margin: 28px 0 0 7px;
+    list-style: none;
+    border-left: 2px solid var(--linea);
+}
+
+.storia li {
+    position: relative; /* il pallino (position: absolute) si posiziona rispetto alla voce */
+    padding: 0 0 32px 28px;
+}
+
+.storia li:last-child {
+    padding-bottom: 0;
+}
+
+.storia li::before {
+    content: "";
+    box-sizing: border-box; /* * non vale per i pseudo-elementi: senza questa riga il bordo si somma alla larghezza */
+    position: absolute;
+    left: -8px; /* meta' della larghezza del pallino + meta' della linea */
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    background-color: var(--principale);
+    border: 3px solid var(--sfondo);
+    border-radius: 50%;
+}
+
+/* le svolte hanno il pallino arancione */
+.storia li.svolta::before {
+    background-color: var(--arancio);
+}
+
+.storia .anno {
+    margin-bottom: 2px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--principale);
+}
+
+.storia h3 {
+    margin-bottom: 4px;
+    font-size: 20px;
+}
+
+.storia p {
+    margin-bottom: 0;
+}
+
 /* SCHERMI PIU' STRETTI */
 @media (max-width: 1040px) {
+    .menu {
+        position: relative; /* l'elemento resta dove sta e scorre con la pagina: qui la navbar non e' fissa perche' va a capo e diventa alta */
+    }
+
+    body {
+        padding-top: 0;
+    }
+
     .colonne, .fasi, .glossario {
         grid-template-columns: repeat(1, 100%);
     }
@@ -591,10 +656,6 @@ footer p {
 }
 
 @media (max-width: 700px) {
-    .menu {
-        position: relative; /* l'elemento resta dove sta, ma ora la tendina si posiziona rispetto al menu */
-    }
-
     .macro {
         position: static; /* posizione normale, non fa piu' da riferimento: cosi' la tendina usa il menu */
     }
