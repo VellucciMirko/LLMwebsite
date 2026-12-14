@@ -1,6 +1,3 @@
-/* Dentro il modello: temperatura */
-
-/* ========== ELEMENTI DELLA PAGINA ========== */
 let cursoreTemperatura = document.getElementById("temperatura");
 let valoreTemperatura = document.getElementById("valoreTemperatura");
 let barreTemperatura = document.getElementById("barreTemperatura");
@@ -8,8 +5,7 @@ let bottoneEstrai = document.getElementById("pulsanteEstrai");
 let uscitaEstrazione = document.getElementById("risultatoEstrazione");
 
 
-/* ========== 6. TEMPERATURA ========== */
-
+/* 6. TEMPERATURA */
 // [parola, punteggio]
 let candidati = [["Parigi", 6.2], ["una", 3.4], ["Lione", 3.0], ["Roma", 2.4], ["la", 2.2]];
 
