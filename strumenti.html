@@ -68,7 +68,7 @@
     <h3 class="sottotitolo">RAG</h3>
     <p>La <i>retrieval-augmented generation</i> cerca prima i passaggi rilevanti in una base documentale (con ricerca per embedding o per parole chiave) e li inserisce nel contesto. Il modello risponde così sulla base di documenti aggiornati e verificabili invece che solo della memoria dei parametri.</p>
     <h3 class="sottotitolo">Strumenti e agenti</h3>
-    <p>Un modello può chiedere di chiamare strumenti: una ricerca web, un calcolo, un database, l'esecuzione di codice. L'applicazione esegue la chiamata e restituisce il risultato nel contesto. Un <b>agente</b> ripete il ciclo decidere, usare uno strumento, leggere il risultato, finché il compito è completo. Più passaggi autonomi significano più occasioni di errore, quindi controlli e permessi contano. Un modo standard per collegare gli strumenti ai modelli è il <a href="#mcp">protocollo MCP</a>.</p>
+    <p>Un modello può chiedere di chiamare strumenti: una ricerca web, un calcolo, un database, l'esecuzione di codice. L'applicazione esegue la chiamata e restituisce il risultato nel contesto. Un <b>agente</b> ripete più volte questo ciclo: decide quale strumento usare, lo usa e legge il risultato. Continua finché il compito è completo. Più passaggi autonomi significano più occasioni di errore, quindi controlli e permessi contano. Un modo standard per collegare gli strumenti ai modelli è il <a href="#mcp">protocollo MCP</a>.</p>
   </section>
 
   <!-- 08 -->
