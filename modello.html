@@ -65,14 +65,12 @@
     <h2>Il transformer e il meccanismo di attenzione</h2>
     <p>Quasi tutti gli LLM usano l'architettura <b>transformer</b>, introdotta nel 2017 dall'articolo <i>Attention Is All You Need</i>. I modelli conversazionali sono in genere di tipo <i>decoder-only</i>: una pila di blocchi identici, ripetuti decine di volte.</p>
     <div class="flusso">
-      <div class="passo"><b>Ingresso</b>Token</div><div class="freccia">→</div>
-      <div class="passo"><b>Strato 0</b>Embedding più posizione</div><div class="freccia">→</div>
-      <div class="passo grande"><b>x N blocchi</b>Ripetuti molte volte
-        <div class="interno"><div>Attenzione</div><div>Rete feed-forward</div></div>
-        <div class="nota">con connessioni residue e normalizzazione</div>
+      <div class="passo"><b>Ingresso</b>Il testo viene diviso in token</div><div class="freccia">→</div>
+      <div class="passo grande"><b>Il transformer elabora il testo</b>
+        <div class="interno"><div>Attenzione: collega i token importanti</div><div>Elaborazione: aggiorna le informazioni</div></div>
       </div><div class="freccia">→</div>
-      <div class="passo"><b>Uscita</b>Punteggi (logit) su ogni token del vocabolario</div><div class="freccia">→</div>
-      <div class="passo"><b>Scelta</b>Prossimo token</div>
+      <div class="passo"><b>Punteggi</b>Valuta i possibili token successivi</div><div class="freccia">→</div>
+      <div class="passo"><b>Scelta</b>Aggiunge un token alla risposta e ripete</div>
     </div>
     <h3 class="sottotitolo">Attenzione</h3>
     <p>Dentro ogni blocco, ogni token guarda gli altri token e decide quanto ciascuno conta per interpretarlo. Il risultato è una media pesata: un token con peso alto contribuisce molto alla nuova rappresentazione. Un modello ha molte «teste» di attenzione in parallelo, ciascuna libera di specializzarsi su relazioni diverse (accordo grammaticale, riferimenti, vicinanza).</p>
